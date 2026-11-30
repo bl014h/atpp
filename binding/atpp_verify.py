@@ -7,6 +7,7 @@ primitives in passport.py and httpsig.py with the decisions in rp_policy.py (R38
 tests/atpp_sim.py can swap in other strategies behind the same interface.
 
 verify() never raises: an unexpected error is a deny with reason "internal-error" (fail closed)."""
+import threading
 import time
 from urllib.parse import urlsplit, urlunsplit
 
@@ -47,6 +48,8 @@ class Verifier:
         self.issuers, self.controllers, self.lists, self.nonces = {}, {}, {}, {}
         self.cards = {}                       # JWK thumbprint of the card's `cnf` key -> a verified Agent SD-Card
         self.limit_counts = {}                # (receipt iss, jti) -> calls and spend accepted under it (dlg_limits)
+        self.budget_spent = {}                # (root iss, jti) -> pieces of its budget line this RP accepted (dlg_budget)
+        self._commit = threading.Lock()       # replay, limit and budget records change together or not at all
         self.fetches = 0
         self._fresh = False                   # set by verify(revalidate=True): status and controller are fetched now
 
@@ -177,7 +180,7 @@ class Verifier:
     def _verify(self, req, value, transport, tool=None, spend=None, revalidate=False, tool_digest=None):
         why, record, now, pol = [], [], self.now(), self.policy
 
-        card = chain = None
+        card = chain = pieces = None
         note = {}                             # what the chain's root says beyond its grants: approval, principal
 
         def out(passport=None, exposure=None, events=None):
@@ -185,6 +188,8 @@ class Verifier:
             if chain and not why:
                 ch = {"sub": chain[0]["sub"], "receipts": [r["jti"] for r in chain]}
                 ch.update((k, note[k]) for k in ("approval", "principal") if note.get(k))
+                if pieces:                    # the signed piece, kept with the decision: the RP's evidence of use
+                    ch["budget"] = req["headers"]["agent-budget"].strip()
             return {"decision": "deny" if why else "allow", "reasons": why, "record": record,
                     "exposure": None if why else exposure, "exposure_by_event": None if why else events,
                     "passport": None if why else passport,
@@ -228,23 +233,37 @@ class Verifier:
                 why.append("tool-digest-mismatch")
         if pol["require_card"] and not (card and card["bound"]):
             why.append("card-not-bound" if card else "no-card")
+        if not why and "agent-budget" in req["headers"]:
+            if "agent-budget" not in covered:
+                why.append("covered-components-missing:agent-budget")
+            else:
+                try:
+                    pieces = dlg.parse_budget(req["headers"]["agent-budget"])
+                except ValueError:
+                    why.append("budget-malformed")
         if not why and "agent-delegation" in req["headers"]:
             if "agent-delegation" not in covered:
                 why.append("covered-components-missing:agent-delegation")
             else:
-                cw, chain = self._chain(req, c, value, record, tool, spend, note)
+                cw, chain = self._chain(req, c, value, record, tool, spend, note, pieces)
                 why += cw
         key = (params["keyid"], params["nonce"])
         if not why and not revalidate:
-            self._purge(now)
-            if key in self.nonces:
-                why.append("replay")
-            elif len(self.nonces) >= NONCE_CAP:
-                why.append("nonce-cache-full")
-            else:
-                self.nonces[key] = params["expires"] + SKEW
-                if chain:
-                    dlg.limit_commit(chain, self.limit_counts, spend)
+            with self._commit:                # concurrent requests: the checks above ran without it, so run them again here
+                self._purge(now)
+                again = chain and sorted(set(dlg.limit_check(chain, pol["rp_id"], self.limit_counts, spend)
+                                             + dlg.budget_check(chain, pieces, self.budget_spent, spend)))
+                if key in self.nonces:
+                    why.append("replay")
+                elif len(self.nonces) >= NONCE_CAP:
+                    why.append("nonce-cache-full")
+                elif again:
+                    why += again
+                else:
+                    self.nonces[key] = params["expires"] + SKEW
+                    if chain:
+                        dlg.limit_commit(chain, self.limit_counts, spend)
+                        dlg.budget_commit(chain, pieces, self.budget_spent)
         return out(c, self._exposure(exp, now, ref, value),
                    self._exposure_events(exp, now, ref, value, note.get("principal_bound_args")))
 
@@ -299,7 +318,7 @@ class Verifier:
         return issuer_key
 
     # --- Agent-Delegation (draft-le-agent-passport-01, "Chain Validation") ---------------------------------
-    def _chain(self, req, leaf, value, record, tool, spend, note=None):
+    def _chain(self, req, leaf, value, record, tool, spend, note=None, pieces=None):
         """(reasons, receipt claims root to leaf). `leaf` is the acting agent's passport, already validated. `note`
         receives what the root carries beyond its grants: "approval" ("verified" | "asserted"), "principal"
         ({"ev_iss", "assurance"}) and "principal_bound_args" for the exposure term."""
@@ -385,6 +404,7 @@ class Verifier:
             why.append("request-not-granted")
         if not why and not self._fresh:                # a revalidation was counted when it was allowed
             why += dlg.limit_check(receipts, pol["rp_id"], self.limit_counts, spend)
+            why += dlg.budget_check(receipts, pieces, self.budget_spent, spend)
         return sorted(set(why)), receipts
 
     def _approval(self, root, as_meta, req, record, note):
@@ -494,6 +514,8 @@ class Verifier:
     def _purge(self, now):
         for k in [k for k, t in self.nonces.items() if t < now]:
             del self.nonces[k]
+        for k in [k for k, e in self.budget_spent.items() if e["exp"] + SKEW < now]:    # the line died with its root
+            del self.budget_spent[k]
 
     def _exposure_events(self, exp, now, ref, value, principal=None):
         """The bound for each kind of revocation event, kept apart (rp_policy.exposure_by_event), with the bounds

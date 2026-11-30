@@ -122,7 +122,7 @@ def run(body, between=None):
 def info():
     rev = (HERE / "REVISION").read_text().split() if (HERE / "REVISION").exists() else ["unknown", "unknown"]
     return {"name": "redthread-agent-passport-verifier", "version": rev[0], "revision": rev[1],
-            "draft": "draft-le-agent-passport-01", "license": "Apache-2.0"}
+            "draft": "draft-le-agent-passport-02", "license": "Apache-2.0"}
 
 
 def handle(method, path, body):

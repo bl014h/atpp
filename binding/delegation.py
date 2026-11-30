@@ -1,9 +1,9 @@
 """Delegation Receipts (draft-le-agent-passport-01, "Delegation Receipts"): grants, the attenuation test, request
-matching, limit counting and receipt issuance.
+matching, limit counting, budget lines (-02) and receipt issuance.
 
 Pure and offline, like rp_policy.py: keys, the clock and the counters are arguments. app/atpp_verify.py does chain
 validation (signatures, passports, status) and calls these for the decisions. Reasons are the scenario names in
-docs/hackathon/ietf127 (`attenuation:<member>`, `limit-aud-not-single`, `limit-exceeded`).
+docs/hackathon/ietf127 (`attenuation:<member>`, `limit-aud-not-single`, `limit-exceeded`, `budget-*`).
 
 Run `python3 app/delegation.py` for a self-check."""
 import hashlib
@@ -21,6 +21,7 @@ DLG_TYP = "agent-delegation+jwt"
 MAX_CHAIN = 8
 GRANT_MEMBERS = frozenset({"host", "port", "methods", "paths", "tools", "max_body_bytes"})
 LIMIT_MEMBERS = frozenset({"max_calls", "max_spend"})
+BUDGET_MEMBERS = frozenset({"calls", "spend"})
 DEFAULTS = {"port": 443, "methods": ["GET", "HEAD"], "paths": ["/*"], "max_body_bytes": 0}
 _UNRESERVED = re.compile(r"%([0-9A-Fa-f]{2})")
 APPROVAL_MEMBERS = frozenset({"method", "at", "action_digest", "display_digest", "authenticator_sig", "kid",
@@ -144,6 +145,39 @@ def _amount(a):
         return Decimal(a)
     except InvalidOperation:
         return None
+
+
+def budget_problem(b):
+    """None for a well-formed `dlg_budget` (-02), else the reason. A budget is a numbered line, each member a half-open
+    stretch [from, to): `calls` in whole calls, `spend` in a currency's decimal amounts."""
+    if b is None:
+        return None
+    if not isinstance(b, dict) or not b:
+        return "budget-malformed"
+    if set(b) - BUDGET_MEMBERS:
+        return "unknown-member"
+    return next((p for k in sorted(b) for p in [_stretch_problem(k, b[k])] if p), None)
+
+
+def _stretch_problem(kind, s):
+    keys = {"from", "to"} | ({"currency"} if kind == "spend" else set())
+    if isinstance(s, dict) and set(s) - keys:
+        return "unknown-member"
+    if not isinstance(s, dict) or set(s) != keys or stretch(kind, s) is None:
+        return "budget-malformed"
+    if kind == "spend" and not re.fullmatch(r"[A-Z]{3}", str(s["currency"])):
+        return "budget-malformed"
+    return None
+
+
+def stretch(kind, s):
+    """(from, to) as numbers for a well-formed stretch with from < to, else None."""
+    if kind == "calls":
+        ok = _int(s.get("from")) and _int(s.get("to"))
+        lo, hi = (s["from"], s["to"]) if ok else (None, None)
+    else:
+        lo, hi = _amount(s.get("from")), _amount(s.get("to"))
+    return (lo, hi) if lo is not None and hi is not None and 0 <= lo < hi else None
 
 
 def approval_problem(a):
@@ -294,9 +328,9 @@ def receipt_problems(claims):
         p = grant_problem(x)
         if p:
             why.append("attenuation:unknown-member" if p == "unknown-member" else p)
-    p = limits_problem(claims.get("dlg_limits"))
-    if p:
-        why.append("attenuation:unknown-member" if p == "unknown-member" else p)
+    for p in (limits_problem(claims.get("dlg_limits")), budget_problem(claims.get("dlg_budget"))):
+        if p:
+            why.append("attenuation:unknown-member" if p == "unknown-member" else p)
     aud = claims.get("aud")
     if aud is not None and not (isinstance(aud, list) and aud and all(isinstance(a, str) for a in aud)):
         why.append("aud-malformed")
@@ -322,6 +356,11 @@ def attenuation(child, parent):
         ps, cs = pl["max_spend"], cl.get("max_spend")
         if not cs or cs["currency"] != ps["currency"] or _amount(cs["amount"]) > _amount(ps["amount"]):
             why.append("attenuation:max_spend")
+    pb, cb = parent.get("dlg_budget") or {}, child.get("dlg_budget") or {}
+    for k in pb:                                    # the child's stretch lies inside the parent's, on the same line
+        if not (k in cb and cb[k].get("currency") == pb[k].get("currency")
+                and _inside(stretch(k, cb[k]), stretch(k, pb[k]))):
+            why.append("attenuation:budget_" + k)
     if child["exp"] > parent["exp"]:
         why.append("attenuation:exp")
     if parent.get("aud") is not None and not (child.get("aud") is not None and set(child["aud"]) <= set(parent["aud"])):
@@ -417,14 +456,142 @@ def limit_commit(receipts, counts, spend=None):
             n["spend"] += _amount((spend or {}).get("amount", "0")) or 0
 
 
+# --- budget lines (-02) -------------------------------------------------------------------------------------
+# A limit is a numbered line owned by the root receipt. The agent names, in a signed Agent-Budget field, the piece each
+# request spends; delegating hands on a stretch of the line. An RP checks the piece is inside every stretch in the chain
+# and that it has not accepted that piece before. It keeps no running total, so instances and other RPs need not share
+# one. Spending a piece twice takes two signatures by the same holder key over it: evidence, not a counting error.
+_BUDGET_FIELD = re.compile(r'(call)=(\d+)|(spend)=\("([A-Z]{3})" "(\d+(?:\.\d+)?)" "(\d+(?:\.\d+)?)"\)')
+
+
+def parse_budget(field):
+    """The pieces an Agent-Budget field names: {"calls": (n, n + 1), "spend": (currency, from, to)}. ValueError on
+    anything outside that grammar (a Structured Field Dictionary with the members call and spend only)."""
+    if len(field) > 256:                            # a piece is a few dozen bytes; refuse a field built to make us parse digits
+        raise ValueError("budget field")
+    out = {}
+    for m in (x.strip() for x in field.split(",")):
+        g = _BUDGET_FIELD.fullmatch(m)
+        if not g:
+            raise ValueError("budget field")
+        k = "calls" if g.group(1) else "spend"
+        if k in out:
+            raise ValueError("budget field")
+        if k == "calls":
+            out[k] = (int(g.group(2)), int(g.group(2)) + 1)
+        else:
+            lo, hi = Decimal(g.group(5)), Decimal(g.group(6))
+            if not lo < hi:
+                raise ValueError("budget field")
+            out[k] = (g.group(4), lo, hi)
+    if not out:
+        raise ValueError("budget field")
+    return out
+
+
+def budget_field(call=None, spend=None):
+    """The Agent-Budget field value for a piece: call=120 and/or spend=("USD" "30.00" "37.50")."""
+    parts = ["call=%d" % call] if call is not None else []
+    if spend:
+        parts.append('spend=("%s" "%s" "%s")' % spend)
+    return ", ".join(parts)
+
+
+def _inside(inner, outer):
+    return inner is not None and outer is not None and outer[0] <= inner[0] and inner[1] <= outer[1]
+
+
+def _line(receipts):
+    return receipts[0]["iss"], receipts[0]["jti"]
+
+
+def budget_check(receipts, pieces, spent, spend=None):
+    """Reasons the request's pieces cannot be spent under this chain. `pieces` from parse_budget() (None when the
+    request carried no Agent-Budget). `spent`: {line: {"calls": set, "spend": [(from, to)], "exp": t}} this RP has
+    accepted. `spend`: {"currency", "amount"} the RP charges for the request, which must be the length of the piece."""
+    kinds = {k for r in receipts for k in (r.get("dlg_budget") or {})}
+    if not kinds:
+        return []
+    pieces, why = pieces or {}, []
+    if "calls" in kinds and "calls" not in pieces:
+        why.append("budget-piece-missing")
+    if "spend" in kinds:
+        charged, p = _amount((spend or {}).get("amount", "0")), pieces.get("spend")
+        if p is None and charged != 0:
+            why.append("budget-piece-missing")
+        elif p is not None and (charged is None or p[0] != (spend or {}).get("currency") or p[2] - p[1] != charged):
+            why.append("budget-amount-mismatch")        # the signed piece is exactly what the RP charges
+    held = spent.get(_line(receipts), {})
+    for k in kinds & set(pieces):
+        span = pieces[k] if k == "calls" else pieces[k][1:]
+        for b in (r["dlg_budget"][k] for r in receipts if k in (r.get("dlg_budget") or {})):
+            if k == "spend" and b["currency"] != pieces[k][0]:
+                why.append("budget-currency")
+            elif not _inside(span, stretch(k, b)):
+                why.append("budget-outside")
+        if k == "calls" and span[0] in held.get("calls", ()):
+            why.append("budget-spent")
+        if k == "spend" and any(lo < span[1] and span[0] < hi for lo, hi in held.get("spend", ())):
+            why.append("budget-spent")
+    return sorted(set(why))
+
+
+class CallCursor:
+    """Holder side of a `calls` budget: hands out the next call of the leaf receipt's stretch. The position is
+    written to `path` before the call is handed out, so a crash or restart never hands out a call twice; it is kept
+    per leaf `jti`, so a new receipt starts at its own stretch. take() returns None when the stretch is used up."""
+
+    def __init__(self, path, leaf):
+        import json
+        import threading
+        self.path, self.lock, self.jti = path, threading.Lock(), leaf.get("jti")
+        self.span = stretch("calls", (leaf.get("dlg_budget") or {}).get("calls") or {})
+        try:
+            with open(path) as f:
+                saved = json.load(f)
+        except (OSError, ValueError):
+            saved = {}
+        self.next = self.span and max(self.span[0], saved.get("next", 0) if saved.get("jti") == self.jti else 0)
+
+    def take(self):
+        import json
+        import os
+        if not self.span:
+            return None
+        with self.lock:
+            if self.next >= self.span[1]:
+                return None
+            n, tmp = self.next, self.path + ".tmp"
+            with open(tmp, "w") as f:
+                json.dump({"jti": self.jti, "next": n + 1}, f)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, self.path)
+            self.next = n + 1
+            return n
+
+
+def budget_commit(receipts, pieces, spent):
+    """Record an accepted request's pieces on the chain's line; kept until the root receipt expires."""
+    kinds = {k for r in receipts for k in (r.get("dlg_budget") or {})}
+    if not kinds or not pieces:
+        return
+    held = spent.setdefault(_line(receipts), {"calls": set(), "spend": [], "exp": receipts[0]["exp"]})
+    if "calls" in kinds and "calls" in pieces:
+        held["calls"].add(pieces["calls"][0])
+    if "spend" in kinds and "spend" in pieces:
+        held["spend"].append(pieces["spend"][1:])     # ponytail: linear overlap scan; an interval tree if lines get long
+
+
 # --- issuance -----------------------------------------------------------------------------------------------
 def issue_receipt(*, iss, priv, kid, sub, delegate_jwk, grants, now, exp, jti, parent=None, limits=None, aud=None,
-                  build=None, status=None, purp=None, approval=None, principal=None):
+                  build=None, status=None, purp=None, approval=None, principal=None, budget=None):
     """A signed receipt. `parent` is the parent's compact JWS for a child receipt, None for a root receipt.
     `approval` (`dlg_approval`) and `principal` (`dlg_principal`) belong on a root receipt only."""
     c = {"iss": iss, "sub": sub, "cnf": {"jkt": pp.thumbprint(delegate_jwk)}, "dlg_grants": grants,
          "iat": int(now), "exp": int(exp), "jti": jti}
-    for k, v in (("dlg_parent", parent and digest(parent)), ("dlg_limits", limits), ("aud", aud), ("dlg_build", build),
+    for k, v in (("dlg_parent", parent and digest(parent)), ("dlg_limits", limits), ("dlg_budget", budget),
+                 ("aud", aud), ("dlg_build", build),
                  ("status", status), ("purp", purp), ("dlg_approval", approval), ("dlg_principal", principal)):
         if v is not None:
             c[k] = v
@@ -454,6 +621,27 @@ def demo():
         limit_commit(r, counts)
     assert limit_check(r, "S1", counts) == ["limit-exceeded"]
     assert limit_check([dict(r[0], aud=["S1", "S2"])], "S1", {}) == ["limit-aud-not-single"]
+    root = {"iss": "as", "jti": "r9", "exp": 100, "dlg_budget": {"calls": {"from": 0, "to": 3},
+                                                                 "spend": {"currency": "USD", "from": "0", "to": "50.00"}}}
+    assert budget_problem(root["dlg_budget"]) is None and budget_problem({"calls": {"from": 3, "to": 3}}) == "budget-malformed"
+    assert budget_problem({"calls": {"from": 0, "to": 1, "step": 1}}) == "unknown-member"
+    kid = dict(root, dlg_budget={"calls": {"from": 1, "to": 3}, "spend": {"currency": "USD", "from": "10", "to": "50.00"}})
+    assert attenuation(dict(kid, dlg_grants=[], exp=100), dict(root, dlg_grants=[])) == []
+    assert attenuation(dict(kid, dlg_grants=[], dlg_budget={"calls": {"from": 1, "to": 4}}), dict(root, dlg_grants=[])) \
+        == ["attenuation:budget_calls", "attenuation:budget_spend"]
+    assert parse_budget(budget_field(2, ("USD", "10.00", "17.50"))) == {"calls": (2, 3), "spend": ("USD", Decimal("10.00"),
+                                                                                                    Decimal("17.50"))}
+    spent, pc = {}, parse_budget("call=2")
+    assert budget_check([root, kid], pc, spent) == []
+    budget_commit([root, kid], pc, spent)
+    assert budget_check([root, kid], pc, spent) == ["budget-spent"]            # same piece again, any instance that saw it
+    assert budget_check([root, kid], parse_budget("call=0"), spent) == ["budget-outside"]    # outside the child's stretch
+    assert budget_check([root], None, {}) == ["budget-piece-missing"]
+    usd = {"currency": "USD", "amount": "7.50"}
+    assert budget_check([root], parse_budget(budget_field(0, ("USD", "10.00", "17.50"))), {}, usd) == []
+    assert budget_check([root], parse_budget(budget_field(0, ("USD", "10.00", "18.00"))), {}, usd) == ["budget-amount-mismatch"]
+    assert budget_check([root], parse_budget(budget_field(0, ("USD", "45.00", "52.50"))), {}, usd) == ["budget-outside"]
+    assert budget_check([root], parse_budget("call=0"), {}, usd) == ["budget-piece-missing"]
     d = "sha-256:" + "a" * 43
     ap = {"method": "webauthn", "at": 1, "action_digest": d, "display_digest": d}
     assert approval_problem(ap) is None and approval_problem(dict(ap, kid="k")) == "approval-malformed"
