@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-01",
+ "keyid": "atpp-scan-2026-10",
+ "count": 79691,
+ "manifest_sha256": "7b7753b55b8e48ace17eb65401c18c1c6dfe5583419a8ccb7e5ab0e2fc612ede",
+ "anchor": {
+  "payloadType": "application/vnd.millenniums.atpp-anchor+json",
+  "payload": "eyJfdHlwZSI6Imh0dHBzOi8vbWlsbGVubml1bXMuYWkvYXRwcC9hbmNob3IvdjEiLCJjb3VudCI6Nzk2OTEsImRhdGUiOiIyMDI2LTEyLTAxIiwia2V5aWQiOiJhdHBwLXNjYW4tMjAyNi0xMCIsIm1hbmlmZXN0X3NoYTI1NiI6IjdiNzc1M2I1NWI4ZTQ4YWNlMTdlYjY1NDAxYzE4YzFjNmRmZTU1ODM0MTlhOGNjYjdlNWFiMGUyZmM2MTJlZGUifQ==",
+  "signatures": [
+   {
+    "keyid": "atpp-scan-2026-10",
+    "sig": "0xTMkyMEUtDwYB2GkB+1wcEFZm8dG9bC1joyLttbDlDWDAZMrS4kOEuV4JwEgb9thscst6uTpbVBO54Tw7aiAQ=="
+   }
+  ]
+ },
+ "rekor": {
+  "uuid": "108e9186e8c5677ad427a4e92972fc8223cf963b0ebcaaf2290c5c0d04fc4a60eec1f234481ecf7e",
+  "logIndex": 4204283841,
+  "integratedTime": 1796161605
+ }
+}
