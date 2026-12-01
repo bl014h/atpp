@@ -92,10 +92,7 @@ def _value(body):
 
 
 def _public(r):
-    out = {k: r.get(k) for k in ("decision", "reasons", "record", "exposure", "exposure_by_event", "chain")}
-    if r.get("budget_conflict"):
-        out["budget_conflict"] = r["budget_conflict"]
-    return out
+    return {k: r.get(k) for k in ("decision", "reasons", "record", "exposure", "exposure_by_event", "chain")}
 
 
 def verify(body):
@@ -125,7 +122,7 @@ def run(body, between=None):
 def info():
     rev = (HERE / "REVISION").read_text().split() if (HERE / "REVISION").exists() else ["unknown", "unknown"]
     return {"name": "redthread-agent-passport-verifier", "version": rev[0], "revision": rev[1],
-            "draft": "draft-le-agent-passport-02", "license": "Apache-2.0"}
+            "draft": "draft-le-agent-passport-01", "license": "Apache-2.0"}
 
 
 def handle(method, path, body):
