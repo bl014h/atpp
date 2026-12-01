@@ -57,8 +57,8 @@
         "agent-budget": "call=1",
         "agent-delegation": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImFzMSIsInR5cCI6ImFnZW50LWRlbGVnYXRpb24rand0In0.eyJhdWQiOlsiaHR0cHM6Ly9hcGkuYi5leGFtcGxlIl0sImNuZiI6eyJqa3QiOiJTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0sImRsZ19idWRnZXQiOnsiY2FsbHMiOnsiZnJvbSI6MCwidG8iOjN9fSwiZGxnX2dyYW50cyI6W3siaG9zdCI6ImFwaS5iLmV4YW1wbGUiLCJtYXhfYm9keV9ieXRlcyI6MCwibWV0aG9kcyI6WyJHRVQiXSwicGF0aHMiOlsiL29yZGVycy8qIl0sInBvcnQiOjQ0MywidG9vbHMiOlsibGlzdF9vcmRlcnMiXX1dLCJleHAiOjEwMDA2MDAsImlhdCI6MTAwMDAwMCwiaXNzIjoiaHR0cHM6Ly9hcy5leGFtcGxlIiwianRpIjoicjAiLCJzdWIiOiJ1c2VyOmFsaWNlIn0.ktx70Ta1TMSC5jM6fkUf7YwGo6fC8t3rJsTtxBwbczukc8GmSkprDmVDsDJpVGACuUK9-OA--k0zG2jZ4niTAA\"",
         "agent-passport": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImsxIiwidHlwIjoiYWdlbnQtcGFzc3BvcnQrand0In0.eyJhZ2VudF9idWlsZCI6eyJjb25maWciOnsiYWxnIjoic2hhLTI1NiIsInZhbHVlIjoiYzBmZmVlIn0sIm1vZGVsIjoiYWNtZS9tMSJ9LCJhZ2VudF9jb250cm9sbGVyIjoiaHR0cHM6Ly9hY21lLmV4YW1wbGUiLCJjbmYiOnsiandrIjp7ImNydiI6IkVkMjU1MTkiLCJrdHkiOiJPS1AiLCJ4IjoiTHQ0Uk4zMzR4dDBjM2FaT0hrN0htcFdWRTI4MHlKZGI1eWpDbnRSdkg5OCJ9fSwiZXhwIjoxMDAzNjAwLCJpYXQiOjEwMDAwMDAsImlzcyI6Imh0dHBzOi8vaXNzdWVyLmV4YW1wbGUiLCJqdGkiOiJqMCIsInN0YXR1cyI6eyJpbmRleCI6MCwidXJsIjoiaHR0cHM6Ly9pc3N1ZXIuZXhhbXBsZS9zdGF0dXMvMSJ9LCJzdWIiOiJ1cm46aWV0ZjpwYXJhbXM6b2F1dGg6andrLXRodW1icHJpbnQ6c2hhLTI1NjpTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0.1lwE9GEDUyUYUK9_bomj8g4AGHidWBfGxsbbarIAxdnaKjXzd88FbQAcNPFpPFnqyPg7oXU6XSqNZXdhvxSBDg\"",
-        "signature": "sig1=:LSglabbIjzFicEb6gytesVO0SCZGq8VNtPg6fUQ-BXgltZDXY-m2Eqp5ekh5h-9BEg1DSWqr848TVDvuOkZ8AA:",
-        "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000000;expires=1000300;nonce=\"NKNT7T3008LDYAkFTLjbBw\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
+        "signature": "sig1=:18n_dpgQEVvhu_EZGyTmpXKY8Mg0w3jJyXzp5TvSPiBNFeMREAuH3Z1D5JLg5Lwe7P7A05QcjeRpV_TMRJwSDQ:",
+        "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000000;expires=1000300;nonce=\"wZXtp_OcR5uavHUHS4E7tQ\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
        },
        "method": "GET",
        "target_uri": "https://api.b.example/orders/1"
@@ -69,6 +69,19 @@
      "expect": {
       "chain": {
        "budget": "call=1",
+       "evidence": {
+        "authority": "api.b.example",
+        "headers": {
+         "agent-budget": "call=1",
+         "agent-delegation": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImFzMSIsInR5cCI6ImFnZW50LWRlbGVnYXRpb24rand0In0.eyJhdWQiOlsiaHR0cHM6Ly9hcGkuYi5leGFtcGxlIl0sImNuZiI6eyJqa3QiOiJTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0sImRsZ19idWRnZXQiOnsiY2FsbHMiOnsiZnJvbSI6MCwidG8iOjN9fSwiZGxnX2dyYW50cyI6W3siaG9zdCI6ImFwaS5iLmV4YW1wbGUiLCJtYXhfYm9keV9ieXRlcyI6MCwibWV0aG9kcyI6WyJHRVQiXSwicGF0aHMiOlsiL29yZGVycy8qIl0sInBvcnQiOjQ0MywidG9vbHMiOlsibGlzdF9vcmRlcnMiXX1dLCJleHAiOjEwMDA2MDAsImlhdCI6MTAwMDAwMCwiaXNzIjoiaHR0cHM6Ly9hcy5leGFtcGxlIiwianRpIjoicjAiLCJzdWIiOiJ1c2VyOmFsaWNlIn0.ktx70Ta1TMSC5jM6fkUf7YwGo6fC8t3rJsTtxBwbczukc8GmSkprDmVDsDJpVGACuUK9-OA--k0zG2jZ4niTAA\"",
+         "agent-passport": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImsxIiwidHlwIjoiYWdlbnQtcGFzc3BvcnQrand0In0.eyJhZ2VudF9idWlsZCI6eyJjb25maWciOnsiYWxnIjoic2hhLTI1NiIsInZhbHVlIjoiYzBmZmVlIn0sIm1vZGVsIjoiYWNtZS9tMSJ9LCJhZ2VudF9jb250cm9sbGVyIjoiaHR0cHM6Ly9hY21lLmV4YW1wbGUiLCJjbmYiOnsiandrIjp7ImNydiI6IkVkMjU1MTkiLCJrdHkiOiJPS1AiLCJ4IjoiTHQ0Uk4zMzR4dDBjM2FaT0hrN0htcFdWRTI4MHlKZGI1eWpDbnRSdkg5OCJ9fSwiZXhwIjoxMDAzNjAwLCJpYXQiOjEwMDAwMDAsImlzcyI6Imh0dHBzOi8vaXNzdWVyLmV4YW1wbGUiLCJqdGkiOiJqMCIsInN0YXR1cyI6eyJpbmRleCI6MCwidXJsIjoiaHR0cHM6Ly9pc3N1ZXIuZXhhbXBsZS9zdGF0dXMvMSJ9LCJzdWIiOiJ1cm46aWV0ZjpwYXJhbXM6b2F1dGg6andrLXRodW1icHJpbnQ6c2hhLTI1NjpTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0.1lwE9GEDUyUYUK9_bomj8g4AGHidWBfGxsbbarIAxdnaKjXzd88FbQAcNPFpPFnqyPg7oXU6XSqNZXdhvxSBDg\"",
+         "signature": "sig1=:18n_dpgQEVvhu_EZGyTmpXKY8Mg0w3jJyXzp5TvSPiBNFeMREAuH3Z1D5JLg5Lwe7P7A05QcjeRpV_TMRJwSDQ:",
+         "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000000;expires=1000300;nonce=\"wZXtp_OcR5uavHUHS4E7tQ\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
+        },
+        "method": "GET",
+        "target_uri": "https://api.b.example/orders/1"
+       },
+       "evidence_digest": "sha-256:Xv4rpuaUFF3BipVvdftW_OpJNwlZCgrBthFjHG0mhV4",
        "receipts": [
         "r0"
        ],
@@ -109,8 +122,8 @@
         "agent-budget": "call=1",
         "agent-delegation": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImFzMSIsInR5cCI6ImFnZW50LWRlbGVnYXRpb24rand0In0.eyJhdWQiOlsiaHR0cHM6Ly9hcGkuYi5leGFtcGxlIl0sImNuZiI6eyJqa3QiOiJTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0sImRsZ19idWRnZXQiOnsiY2FsbHMiOnsiZnJvbSI6MCwidG8iOjN9fSwiZGxnX2dyYW50cyI6W3siaG9zdCI6ImFwaS5iLmV4YW1wbGUiLCJtYXhfYm9keV9ieXRlcyI6MCwibWV0aG9kcyI6WyJHRVQiXSwicGF0aHMiOlsiL29yZGVycy8qIl0sInBvcnQiOjQ0MywidG9vbHMiOlsibGlzdF9vcmRlcnMiXX1dLCJleHAiOjEwMDA2MDAsImlhdCI6MTAwMDAwMCwiaXNzIjoiaHR0cHM6Ly9hcy5leGFtcGxlIiwianRpIjoicjAiLCJzdWIiOiJ1c2VyOmFsaWNlIn0.ktx70Ta1TMSC5jM6fkUf7YwGo6fC8t3rJsTtxBwbczukc8GmSkprDmVDsDJpVGACuUK9-OA--k0zG2jZ4niTAA\"",
         "agent-passport": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImsxIiwidHlwIjoiYWdlbnQtcGFzc3BvcnQrand0In0.eyJhZ2VudF9idWlsZCI6eyJjb25maWciOnsiYWxnIjoic2hhLTI1NiIsInZhbHVlIjoiYzBmZmVlIn0sIm1vZGVsIjoiYWNtZS9tMSJ9LCJhZ2VudF9jb250cm9sbGVyIjoiaHR0cHM6Ly9hY21lLmV4YW1wbGUiLCJjbmYiOnsiandrIjp7ImNydiI6IkVkMjU1MTkiLCJrdHkiOiJPS1AiLCJ4IjoiTHQ0Uk4zMzR4dDBjM2FaT0hrN0htcFdWRTI4MHlKZGI1eWpDbnRSdkg5OCJ9fSwiZXhwIjoxMDAzNjAwLCJpYXQiOjEwMDAwMDAsImlzcyI6Imh0dHBzOi8vaXNzdWVyLmV4YW1wbGUiLCJqdGkiOiJqMCIsInN0YXR1cyI6eyJpbmRleCI6MCwidXJsIjoiaHR0cHM6Ly9pc3N1ZXIuZXhhbXBsZS9zdGF0dXMvMSJ9LCJzdWIiOiJ1cm46aWV0ZjpwYXJhbXM6b2F1dGg6andrLXRodW1icHJpbnQ6c2hhLTI1NjpTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0.1lwE9GEDUyUYUK9_bomj8g4AGHidWBfGxsbbarIAxdnaKjXzd88FbQAcNPFpPFnqyPg7oXU6XSqNZXdhvxSBDg\"",
-        "signature": "sig1=:65zF0p0_KNhtuL9v3yUdzdA1YdK8k7SUDyUq2F_xUygpZizRyiJAcXFYL37QYLlm3xtKoENG7uQjI70mwTpVBA:",
-        "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000001;expires=1000301;nonce=\"Bd-xAnZY7wv4vThlwjskCQ\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
+        "signature": "sig1=:2B5o5zjjLXU0WJxWMZ-YjpiXDEAiGIm4xYrY7VFimgf9ek2YnaeDz8Z3ytp7m36yyqEfYGDNiSts3nWBkKymBA:",
+        "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000001;expires=1000301;nonce=\"eBRj_0rlikQznQsWi7y6Fg\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
        },
        "method": "GET",
        "target_uri": "https://api.b.example/orders/1"
@@ -119,6 +132,24 @@
       "value": "high"
      },
      "expect": {
+      "budget_conflict": {
+       "digest": "sha-256:-6iWQqW1oUwrOtrLgaknlbe1hq9co0hUDzBPjJ03BLk",
+       "evidence": {
+        "authority": "api.b.example",
+        "headers": {
+         "agent-budget": "call=1",
+         "agent-delegation": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImFzMSIsInR5cCI6ImFnZW50LWRlbGVnYXRpb24rand0In0.eyJhdWQiOlsiaHR0cHM6Ly9hcGkuYi5leGFtcGxlIl0sImNuZiI6eyJqa3QiOiJTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0sImRsZ19idWRnZXQiOnsiY2FsbHMiOnsiZnJvbSI6MCwidG8iOjN9fSwiZGxnX2dyYW50cyI6W3siaG9zdCI6ImFwaS5iLmV4YW1wbGUiLCJtYXhfYm9keV9ieXRlcyI6MCwibWV0aG9kcyI6WyJHRVQiXSwicGF0aHMiOlsiL29yZGVycy8qIl0sInBvcnQiOjQ0MywidG9vbHMiOlsibGlzdF9vcmRlcnMiXX1dLCJleHAiOjEwMDA2MDAsImlhdCI6MTAwMDAwMCwiaXNzIjoiaHR0cHM6Ly9hcy5leGFtcGxlIiwianRpIjoicjAiLCJzdWIiOiJ1c2VyOmFsaWNlIn0.ktx70Ta1TMSC5jM6fkUf7YwGo6fC8t3rJsTtxBwbczukc8GmSkprDmVDsDJpVGACuUK9-OA--k0zG2jZ4niTAA\"",
+         "agent-passport": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImsxIiwidHlwIjoiYWdlbnQtcGFzc3BvcnQrand0In0.eyJhZ2VudF9idWlsZCI6eyJjb25maWciOnsiYWxnIjoic2hhLTI1NiIsInZhbHVlIjoiYzBmZmVlIn0sIm1vZGVsIjoiYWNtZS9tMSJ9LCJhZ2VudF9jb250cm9sbGVyIjoiaHR0cHM6Ly9hY21lLmV4YW1wbGUiLCJjbmYiOnsiandrIjp7ImNydiI6IkVkMjU1MTkiLCJrdHkiOiJPS1AiLCJ4IjoiTHQ0Uk4zMzR4dDBjM2FaT0hrN0htcFdWRTI4MHlKZGI1eWpDbnRSdkg5OCJ9fSwiZXhwIjoxMDAzNjAwLCJpYXQiOjEwMDAwMDAsImlzcyI6Imh0dHBzOi8vaXNzdWVyLmV4YW1wbGUiLCJqdGkiOiJqMCIsInN0YXR1cyI6eyJpbmRleCI6MCwidXJsIjoiaHR0cHM6Ly9pc3N1ZXIuZXhhbXBsZS9zdGF0dXMvMSJ9LCJzdWIiOiJ1cm46aWV0ZjpwYXJhbXM6b2F1dGg6andrLXRodW1icHJpbnQ6c2hhLTI1NjpTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0.1lwE9GEDUyUYUK9_bomj8g4AGHidWBfGxsbbarIAxdnaKjXzd88FbQAcNPFpPFnqyPg7oXU6XSqNZXdhvxSBDg\"",
+         "signature": "sig1=:2B5o5zjjLXU0WJxWMZ-YjpiXDEAiGIm4xYrY7VFimgf9ek2YnaeDz8Z3ytp7m36yyqEfYGDNiSts3nWBkKymBA:",
+         "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000001;expires=1000301;nonce=\"eBRj_0rlikQznQsWi7y6Fg\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
+        },
+        "method": "GET",
+        "target_uri": "https://api.b.example/orders/1"
+       },
+       "prior": [
+        "sha-256:Xv4rpuaUFF3BipVvdftW_OpJNwlZCgrBthFjHG0mhV4"
+       ]
+      },
       "chain": null,
       "decision": "deny",
       "exposure": null,
@@ -191,8 +222,8 @@
         "agent-budget": "call=2",
         "agent-delegation": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImFzMSIsInR5cCI6ImFnZW50LWRlbGVnYXRpb24rand0In0.eyJhdWQiOlsiaHR0cHM6Ly9hcGkuYi5leGFtcGxlIl0sImNuZiI6eyJqa3QiOiJTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0sImRsZ19idWRnZXQiOnsiY2FsbHMiOnsiZnJvbSI6MCwidG8iOjN9fSwiZGxnX2dyYW50cyI6W3siaG9zdCI6ImFwaS5iLmV4YW1wbGUiLCJtYXhfYm9keV9ieXRlcyI6MCwibWV0aG9kcyI6WyJHRVQiXSwicGF0aHMiOlsiL29yZGVycy8qIl0sInBvcnQiOjQ0MywidG9vbHMiOlsibGlzdF9vcmRlcnMiXX1dLCJleHAiOjEwMDA2MDAsImlhdCI6MTAwMDAwMCwiaXNzIjoiaHR0cHM6Ly9hcy5leGFtcGxlIiwianRpIjoicjAiLCJzdWIiOiJ1c2VyOmFsaWNlIn0.ktx70Ta1TMSC5jM6fkUf7YwGo6fC8t3rJsTtxBwbczukc8GmSkprDmVDsDJpVGACuUK9-OA--k0zG2jZ4niTAA\"",
         "agent-passport": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImsxIiwidHlwIjoiYWdlbnQtcGFzc3BvcnQrand0In0.eyJhZ2VudF9idWlsZCI6eyJjb25maWciOnsiYWxnIjoic2hhLTI1NiIsInZhbHVlIjoiYzBmZmVlIn0sIm1vZGVsIjoiYWNtZS9tMSJ9LCJhZ2VudF9jb250cm9sbGVyIjoiaHR0cHM6Ly9hY21lLmV4YW1wbGUiLCJjbmYiOnsiandrIjp7ImNydiI6IkVkMjU1MTkiLCJrdHkiOiJPS1AiLCJ4IjoiTHQ0Uk4zMzR4dDBjM2FaT0hrN0htcFdWRTI4MHlKZGI1eWpDbnRSdkg5OCJ9fSwiZXhwIjoxMDAzNjAwLCJpYXQiOjEwMDAwMDAsImlzcyI6Imh0dHBzOi8vaXNzdWVyLmV4YW1wbGUiLCJqdGkiOiJqMCIsInN0YXR1cyI6eyJpbmRleCI6MCwidXJsIjoiaHR0cHM6Ly9pc3N1ZXIuZXhhbXBsZS9zdGF0dXMvMSJ9LCJzdWIiOiJ1cm46aWV0ZjpwYXJhbXM6b2F1dGg6andrLXRodW1icHJpbnQ6c2hhLTI1NjpTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0.1lwE9GEDUyUYUK9_bomj8g4AGHidWBfGxsbbarIAxdnaKjXzd88FbQAcNPFpPFnqyPg7oXU6XSqNZXdhvxSBDg\"",
-        "signature": "sig1=:TvzSrMTYaFUq42HlrnkpzLtwxZV4_NcXiBTXPXTc0H_JKD-SrkIhKd97AuxjQ5w_5L-a4-LUK43JezIHK0UZAg:",
-        "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000002;expires=1000302;nonce=\"ISUfq2t26zTufBQx5GQT5w\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
+        "signature": "sig1=:iBquDJ00rHa3PrfwAUqhuj6ampLHyM21R6_pGEMKP-4-xfeWmJkmWzaNq1vdD4COOjQlpu_MlCJIPBkeu3s5Dg:",
+        "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000002;expires=1000302;nonce=\"1vZMIDQ5CQ3REnWgXaWqeg\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
        },
        "method": "GET",
        "target_uri": "https://api.b.example/orders/1"
@@ -203,6 +234,19 @@
      "expect": {
       "chain": {
        "budget": "call=2",
+       "evidence": {
+        "authority": "api.b.example",
+        "headers": {
+         "agent-budget": "call=2",
+         "agent-delegation": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImFzMSIsInR5cCI6ImFnZW50LWRlbGVnYXRpb24rand0In0.eyJhdWQiOlsiaHR0cHM6Ly9hcGkuYi5leGFtcGxlIl0sImNuZiI6eyJqa3QiOiJTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0sImRsZ19idWRnZXQiOnsiY2FsbHMiOnsiZnJvbSI6MCwidG8iOjN9fSwiZGxnX2dyYW50cyI6W3siaG9zdCI6ImFwaS5iLmV4YW1wbGUiLCJtYXhfYm9keV9ieXRlcyI6MCwibWV0aG9kcyI6WyJHRVQiXSwicGF0aHMiOlsiL29yZGVycy8qIl0sInBvcnQiOjQ0MywidG9vbHMiOlsibGlzdF9vcmRlcnMiXX1dLCJleHAiOjEwMDA2MDAsImlhdCI6MTAwMDAwMCwiaXNzIjoiaHR0cHM6Ly9hcy5leGFtcGxlIiwianRpIjoicjAiLCJzdWIiOiJ1c2VyOmFsaWNlIn0.ktx70Ta1TMSC5jM6fkUf7YwGo6fC8t3rJsTtxBwbczukc8GmSkprDmVDsDJpVGACuUK9-OA--k0zG2jZ4niTAA\"",
+         "agent-passport": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImsxIiwidHlwIjoiYWdlbnQtcGFzc3BvcnQrand0In0.eyJhZ2VudF9idWlsZCI6eyJjb25maWciOnsiYWxnIjoic2hhLTI1NiIsInZhbHVlIjoiYzBmZmVlIn0sIm1vZGVsIjoiYWNtZS9tMSJ9LCJhZ2VudF9jb250cm9sbGVyIjoiaHR0cHM6Ly9hY21lLmV4YW1wbGUiLCJjbmYiOnsiandrIjp7ImNydiI6IkVkMjU1MTkiLCJrdHkiOiJPS1AiLCJ4IjoiTHQ0Uk4zMzR4dDBjM2FaT0hrN0htcFdWRTI4MHlKZGI1eWpDbnRSdkg5OCJ9fSwiZXhwIjoxMDAzNjAwLCJpYXQiOjEwMDAwMDAsImlzcyI6Imh0dHBzOi8vaXNzdWVyLmV4YW1wbGUiLCJqdGkiOiJqMCIsInN0YXR1cyI6eyJpbmRleCI6MCwidXJsIjoiaHR0cHM6Ly9pc3N1ZXIuZXhhbXBsZS9zdGF0dXMvMSJ9LCJzdWIiOiJ1cm46aWV0ZjpwYXJhbXM6b2F1dGg6andrLXRodW1icHJpbnQ6c2hhLTI1NjpTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0.1lwE9GEDUyUYUK9_bomj8g4AGHidWBfGxsbbarIAxdnaKjXzd88FbQAcNPFpPFnqyPg7oXU6XSqNZXdhvxSBDg\"",
+         "signature": "sig1=:iBquDJ00rHa3PrfwAUqhuj6ampLHyM21R6_pGEMKP-4-xfeWmJkmWzaNq1vdD4COOjQlpu_MlCJIPBkeu3s5Dg:",
+         "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000002;expires=1000302;nonce=\"1vZMIDQ5CQ3REnWgXaWqeg\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
+        },
+        "method": "GET",
+        "target_uri": "https://api.b.example/orders/1"
+       },
+       "evidence_digest": "sha-256:3kerZ-iiCWmXehF7Wl17OxaI_nDdCC7y7Sg7uXxw1js",
        "receipts": [
         "r0"
        ],
@@ -243,8 +287,8 @@
         "agent-budget": "call=3",
         "agent-delegation": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImFzMSIsInR5cCI6ImFnZW50LWRlbGVnYXRpb24rand0In0.eyJhdWQiOlsiaHR0cHM6Ly9hcGkuYi5leGFtcGxlIl0sImNuZiI6eyJqa3QiOiJTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0sImRsZ19idWRnZXQiOnsiY2FsbHMiOnsiZnJvbSI6MCwidG8iOjN9fSwiZGxnX2dyYW50cyI6W3siaG9zdCI6ImFwaS5iLmV4YW1wbGUiLCJtYXhfYm9keV9ieXRlcyI6MCwibWV0aG9kcyI6WyJHRVQiXSwicGF0aHMiOlsiL29yZGVycy8qIl0sInBvcnQiOjQ0MywidG9vbHMiOlsibGlzdF9vcmRlcnMiXX1dLCJleHAiOjEwMDA2MDAsImlhdCI6MTAwMDAwMCwiaXNzIjoiaHR0cHM6Ly9hcy5leGFtcGxlIiwianRpIjoicjAiLCJzdWIiOiJ1c2VyOmFsaWNlIn0.ktx70Ta1TMSC5jM6fkUf7YwGo6fC8t3rJsTtxBwbczukc8GmSkprDmVDsDJpVGACuUK9-OA--k0zG2jZ4niTAA\"",
         "agent-passport": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImsxIiwidHlwIjoiYWdlbnQtcGFzc3BvcnQrand0In0.eyJhZ2VudF9idWlsZCI6eyJjb25maWciOnsiYWxnIjoic2hhLTI1NiIsInZhbHVlIjoiYzBmZmVlIn0sIm1vZGVsIjoiYWNtZS9tMSJ9LCJhZ2VudF9jb250cm9sbGVyIjoiaHR0cHM6Ly9hY21lLmV4YW1wbGUiLCJjbmYiOnsiandrIjp7ImNydiI6IkVkMjU1MTkiLCJrdHkiOiJPS1AiLCJ4IjoiTHQ0Uk4zMzR4dDBjM2FaT0hrN0htcFdWRTI4MHlKZGI1eWpDbnRSdkg5OCJ9fSwiZXhwIjoxMDAzNjAwLCJpYXQiOjEwMDAwMDAsImlzcyI6Imh0dHBzOi8vaXNzdWVyLmV4YW1wbGUiLCJqdGkiOiJqMCIsInN0YXR1cyI6eyJpbmRleCI6MCwidXJsIjoiaHR0cHM6Ly9pc3N1ZXIuZXhhbXBsZS9zdGF0dXMvMSJ9LCJzdWIiOiJ1cm46aWV0ZjpwYXJhbXM6b2F1dGg6andrLXRodW1icHJpbnQ6c2hhLTI1NjpTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0.1lwE9GEDUyUYUK9_bomj8g4AGHidWBfGxsbbarIAxdnaKjXzd88FbQAcNPFpPFnqyPg7oXU6XSqNZXdhvxSBDg\"",
-        "signature": "sig1=:cRUlYg0w5e9g07W1_YdkqbooCBV4-UP3slbknS09awvV39peLyoncps-5HPv64VRfbQJd6GhNg4jnsMgDFmnDg:",
-        "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000003;expires=1000303;nonce=\"esZnuTu2uFJBHwKrwuKLcA\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
+        "signature": "sig1=:iush9hVzlz_UL3sV0Ru74t-cVphqb2U2wCoWOtl2w455cjZNlFvVOJ7fncUymKUsZG4KqtjywB7tZZJoGpKABw:",
+        "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000003;expires=1000303;nonce=\"IhldC3a5gggfnORMb8y8TA\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
        },
        "method": "GET",
        "target_uri": "https://api.b.example/orders/1"
@@ -325,8 +369,8 @@
         "agent-budget": "call=0",
         "agent-delegation": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImFzMSIsInR5cCI6ImFnZW50LWRlbGVnYXRpb24rand0In0.eyJhdWQiOlsiaHR0cHM6Ly9hcGkuYi5leGFtcGxlIl0sImNuZiI6eyJqa3QiOiJTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0sImRsZ19idWRnZXQiOnsiY2FsbHMiOnsiZnJvbSI6MCwidG8iOjN9fSwiZGxnX2dyYW50cyI6W3siaG9zdCI6ImFwaS5iLmV4YW1wbGUiLCJtYXhfYm9keV9ieXRlcyI6MCwibWV0aG9kcyI6WyJHRVQiXSwicGF0aHMiOlsiL29yZGVycy8qIl0sInBvcnQiOjQ0MywidG9vbHMiOlsibGlzdF9vcmRlcnMiXX1dLCJleHAiOjEwMDA2MDAsImlhdCI6MTAwMDAwMCwiaXNzIjoiaHR0cHM6Ly9hcy5leGFtcGxlIiwianRpIjoicjAiLCJzdWIiOiJ1c2VyOmFsaWNlIn0.ktx70Ta1TMSC5jM6fkUf7YwGo6fC8t3rJsTtxBwbczukc8GmSkprDmVDsDJpVGACuUK9-OA--k0zG2jZ4niTAA\"",
         "agent-passport": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImsxIiwidHlwIjoiYWdlbnQtcGFzc3BvcnQrand0In0.eyJhZ2VudF9idWlsZCI6eyJjb25maWciOnsiYWxnIjoic2hhLTI1NiIsInZhbHVlIjoiYzBmZmVlIn0sIm1vZGVsIjoiYWNtZS9tMSJ9LCJhZ2VudF9jb250cm9sbGVyIjoiaHR0cHM6Ly9hY21lLmV4YW1wbGUiLCJjbmYiOnsiandrIjp7ImNydiI6IkVkMjU1MTkiLCJrdHkiOiJPS1AiLCJ4IjoiTHQ0Uk4zMzR4dDBjM2FaT0hrN0htcFdWRTI4MHlKZGI1eWpDbnRSdkg5OCJ9fSwiZXhwIjoxMDAzNjAwLCJpYXQiOjEwMDAwMDAsImlzcyI6Imh0dHBzOi8vaXNzdWVyLmV4YW1wbGUiLCJqdGkiOiJqMCIsInN0YXR1cyI6eyJpbmRleCI6MCwidXJsIjoiaHR0cHM6Ly9pc3N1ZXIuZXhhbXBsZS9zdGF0dXMvMSJ9LCJzdWIiOiJ1cm46aWV0ZjpwYXJhbXM6b2F1dGg6andrLXRodW1icHJpbnQ6c2hhLTI1NjpTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0.1lwE9GEDUyUYUK9_bomj8g4AGHidWBfGxsbbarIAxdnaKjXzd88FbQAcNPFpPFnqyPg7oXU6XSqNZXdhvxSBDg\"",
-        "signature": "sig1=:2ydTLkBjYBPfOOsB-aglMTO9YfZPli5K2f0pMcLpdOgWwuYyoCMd4zbObF5JPMtNNSMAUyRZXLYNGhz_V3MEDA:",
-        "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000004;expires=1000304;nonce=\"5NcBlTrd-9KjHz47Wk9nYg\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
+        "signature": "sig1=:sZTKl6IAVPK1nA340fWsSewCKJKY6zefZkKRJxDLV07jB0GM10E6IrfIOGOnL4fX9WAgn1pm_MOg2XZHgjOuCg:",
+        "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000004;expires=1000304;nonce=\"35VLWqUYo95RK-vUV66dSA\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
        },
        "method": "GET",
        "target_uri": "https://api.b.example/orders/1"
@@ -337,6 +381,19 @@
      "expect": {
       "chain": {
        "budget": "call=0",
+       "evidence": {
+        "authority": "api.b.example",
+        "headers": {
+         "agent-budget": "call=0",
+         "agent-delegation": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImFzMSIsInR5cCI6ImFnZW50LWRlbGVnYXRpb24rand0In0.eyJhdWQiOlsiaHR0cHM6Ly9hcGkuYi5leGFtcGxlIl0sImNuZiI6eyJqa3QiOiJTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0sImRsZ19idWRnZXQiOnsiY2FsbHMiOnsiZnJvbSI6MCwidG8iOjN9fSwiZGxnX2dyYW50cyI6W3siaG9zdCI6ImFwaS5iLmV4YW1wbGUiLCJtYXhfYm9keV9ieXRlcyI6MCwibWV0aG9kcyI6WyJHRVQiXSwicGF0aHMiOlsiL29yZGVycy8qIl0sInBvcnQiOjQ0MywidG9vbHMiOlsibGlzdF9vcmRlcnMiXX1dLCJleHAiOjEwMDA2MDAsImlhdCI6MTAwMDAwMCwiaXNzIjoiaHR0cHM6Ly9hcy5leGFtcGxlIiwianRpIjoicjAiLCJzdWIiOiJ1c2VyOmFsaWNlIn0.ktx70Ta1TMSC5jM6fkUf7YwGo6fC8t3rJsTtxBwbczukc8GmSkprDmVDsDJpVGACuUK9-OA--k0zG2jZ4niTAA\"",
+         "agent-passport": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImsxIiwidHlwIjoiYWdlbnQtcGFzc3BvcnQrand0In0.eyJhZ2VudF9idWlsZCI6eyJjb25maWciOnsiYWxnIjoic2hhLTI1NiIsInZhbHVlIjoiYzBmZmVlIn0sIm1vZGVsIjoiYWNtZS9tMSJ9LCJhZ2VudF9jb250cm9sbGVyIjoiaHR0cHM6Ly9hY21lLmV4YW1wbGUiLCJjbmYiOnsiandrIjp7ImNydiI6IkVkMjU1MTkiLCJrdHkiOiJPS1AiLCJ4IjoiTHQ0Uk4zMzR4dDBjM2FaT0hrN0htcFdWRTI4MHlKZGI1eWpDbnRSdkg5OCJ9fSwiZXhwIjoxMDAzNjAwLCJpYXQiOjEwMDAwMDAsImlzcyI6Imh0dHBzOi8vaXNzdWVyLmV4YW1wbGUiLCJqdGkiOiJqMCIsInN0YXR1cyI6eyJpbmRleCI6MCwidXJsIjoiaHR0cHM6Ly9pc3N1ZXIuZXhhbXBsZS9zdGF0dXMvMSJ9LCJzdWIiOiJ1cm46aWV0ZjpwYXJhbXM6b2F1dGg6andrLXRodW1icHJpbnQ6c2hhLTI1NjpTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0.1lwE9GEDUyUYUK9_bomj8g4AGHidWBfGxsbbarIAxdnaKjXzd88FbQAcNPFpPFnqyPg7oXU6XSqNZXdhvxSBDg\"",
+         "signature": "sig1=:sZTKl6IAVPK1nA340fWsSewCKJKY6zefZkKRJxDLV07jB0GM10E6IrfIOGOnL4fX9WAgn1pm_MOg2XZHgjOuCg:",
+         "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000004;expires=1000304;nonce=\"35VLWqUYo95RK-vUV66dSA\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
+        },
+        "method": "GET",
+        "target_uri": "https://api.b.example/orders/1"
+       },
+       "evidence_digest": "sha-256:wJdFhpYf_pue8FAlD6oh5ErU-VQe10JItjDs5xS4KuM",
        "receipts": [
         "r0"
        ],
@@ -376,8 +433,8 @@
        "headers": {
         "agent-delegation": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImFzMSIsInR5cCI6ImFnZW50LWRlbGVnYXRpb24rand0In0.eyJhdWQiOlsiaHR0cHM6Ly9hcGkuYi5leGFtcGxlIl0sImNuZiI6eyJqa3QiOiJTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0sImRsZ19idWRnZXQiOnsiY2FsbHMiOnsiZnJvbSI6MCwidG8iOjN9fSwiZGxnX2dyYW50cyI6W3siaG9zdCI6ImFwaS5iLmV4YW1wbGUiLCJtYXhfYm9keV9ieXRlcyI6MCwibWV0aG9kcyI6WyJHRVQiXSwicGF0aHMiOlsiL29yZGVycy8qIl0sInBvcnQiOjQ0MywidG9vbHMiOlsibGlzdF9vcmRlcnMiXX1dLCJleHAiOjEwMDA2MDAsImlhdCI6MTAwMDAwMCwiaXNzIjoiaHR0cHM6Ly9hcy5leGFtcGxlIiwianRpIjoicjAiLCJzdWIiOiJ1c2VyOmFsaWNlIn0.ktx70Ta1TMSC5jM6fkUf7YwGo6fC8t3rJsTtxBwbczukc8GmSkprDmVDsDJpVGACuUK9-OA--k0zG2jZ4niTAA\"",
         "agent-passport": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImsxIiwidHlwIjoiYWdlbnQtcGFzc3BvcnQrand0In0.eyJhZ2VudF9idWlsZCI6eyJjb25maWciOnsiYWxnIjoic2hhLTI1NiIsInZhbHVlIjoiYzBmZmVlIn0sIm1vZGVsIjoiYWNtZS9tMSJ9LCJhZ2VudF9jb250cm9sbGVyIjoiaHR0cHM6Ly9hY21lLmV4YW1wbGUiLCJjbmYiOnsiandrIjp7ImNydiI6IkVkMjU1MTkiLCJrdHkiOiJPS1AiLCJ4IjoiTHQ0Uk4zMzR4dDBjM2FaT0hrN0htcFdWRTI4MHlKZGI1eWpDbnRSdkg5OCJ9fSwiZXhwIjoxMDAzNjAwLCJpYXQiOjEwMDAwMDAsImlzcyI6Imh0dHBzOi8vaXNzdWVyLmV4YW1wbGUiLCJqdGkiOiJqMCIsInN0YXR1cyI6eyJpbmRleCI6MCwidXJsIjoiaHR0cHM6Ly9pc3N1ZXIuZXhhbXBsZS9zdGF0dXMvMSJ9LCJzdWIiOiJ1cm46aWV0ZjpwYXJhbXM6b2F1dGg6andrLXRodW1icHJpbnQ6c2hhLTI1NjpTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0.1lwE9GEDUyUYUK9_bomj8g4AGHidWBfGxsbbarIAxdnaKjXzd88FbQAcNPFpPFnqyPg7oXU6XSqNZXdhvxSBDg\"",
-        "signature": "sig1=:3EV9x3jwokwGFgVrqDIOkv2mkDwUtkEUkx8wqJ4sbBPJItwHBZ0JxeWohNrAaKP-HLmfIevE3RYRsL6jPP9EAQ:",
-        "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\");created=1000005;expires=1000305;nonce=\"cDxI5SZDqjferyPcF9Jwhg\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
+        "signature": "sig1=:bBueQBGjYLZORZQdWRltSWsI5eGBymT_qL7coqtOxFri_Dgw9IRJUDoh1M_Ll-TzHszyd0GeOXeOoCLnPin8DQ:",
+        "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\");created=1000005;expires=1000305;nonce=\"5ZOky21d4rlnTPu-snJNmA\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
        },
        "method": "GET",
        "target_uri": "https://api.b.example/orders/1"
@@ -458,8 +515,8 @@
         "agent-budget": "call=4",
         "agent-delegation": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImFzMSIsInR5cCI6ImFnZW50LWRlbGVnYXRpb24rand0In0.eyJhdWQiOlsiaHR0cHM6Ly9hcGkuYi5leGFtcGxlIl0sImNuZiI6eyJqa3QiOiJTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0sImRsZ19idWRnZXQiOnsiY2FsbHMiOnsiZnJvbSI6MCwidG8iOjV9fSwiZGxnX2dyYW50cyI6W3siaG9zdCI6ImFwaS5iLmV4YW1wbGUiLCJtYXhfYm9keV9ieXRlcyI6MCwibWV0aG9kcyI6WyJHRVQiXSwicGF0aHMiOlsiL29yZGVycy8qIl0sInBvcnQiOjQ0MywidG9vbHMiOlsibGlzdF9vcmRlcnMiXX1dLCJleHAiOjEwMDA2MDAsImlhdCI6MTAwMDAwMCwiaXNzIjoiaHR0cHM6Ly9hcy5leGFtcGxlIiwianRpIjoicjAiLCJzdWIiOiJ1c2VyOmFsaWNlIn0.eyOBC_6ZhWuteCuXnaThpSO-6peEqoFWCIN-E5DOFW-wriboebQg246s9K-YtMg2ZS4FvqfygN7L2rJXQEhyAQ\", \"eyJhbGciOiJFZERTQSIsImtpZCI6IlNNNllGNXdsa0hoM21kZ05DUXgyV2pNYlFwelhIVkY3SGh5aHI4UFRBR2ciLCJ0eXAiOiJhZ2VudC1kZWxlZ2F0aW9uK2p3dCJ9.eyJhdWQiOlsiaHR0cHM6Ly9hcGkuYi5leGFtcGxlIl0sImNuZiI6eyJqa3QiOiJoX0lRZmxWUTJ0am1SQkNxc1AzckZ5dldvdk8xblNhU0FCYUpfV3hDSnhJIn0sImRsZ19idWRnZXQiOnsiY2FsbHMiOnsiZnJvbSI6NCwidG8iOjZ9fSwiZGxnX2dyYW50cyI6W3siaG9zdCI6ImFwaS5iLmV4YW1wbGUiLCJtYXhfYm9keV9ieXRlcyI6MCwibWV0aG9kcyI6WyJHRVQiXSwicGF0aHMiOlsiL29yZGVycy8qIl0sInBvcnQiOjQ0MywidG9vbHMiOlsibGlzdF9vcmRlcnMiXX1dLCJkbGdfcGFyZW50Ijp7ImFsZyI6InNoYS0yNTYiLCJ2YWwiOiJPUkNrTHJIZHZzbzZWM0VSX0ZnSTgzM3pEYVBMclMyTk5TOGlOakJ2ajMwIn0sImV4cCI6MTAwMDYwMCwiaWF0IjoxMDAwMDAwLCJpc3MiOiJ1cm46aWV0ZjpwYXJhbXM6b2F1dGg6andrLXRodW1icHJpbnQ6c2hhLTI1NjpTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIiwianRpIjoicjEiLCJzdWIiOiJ1c2VyOmFsaWNlIn0.zA0EsTZyHvzRHPSZPEQnpdHSIn7PcEOOPHLWAkTsb_kBlYn-GHd-x6In2ofKVb4nUpE5mSljHkw3rV13IdLZBQ\"",
         "agent-passport": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImsxIiwidHlwIjoiYWdlbnQtcGFzc3BvcnQrand0In0.eyJhZ2VudF9idWlsZCI6eyJjb25maWciOnsiYWxnIjoic2hhLTI1NiIsInZhbHVlIjoiYzBmZmVlIn0sIm1vZGVsIjoiYWNtZS9tMSJ9LCJhZ2VudF9jb250cm9sbGVyIjoiaHR0cHM6Ly9hY21lLmV4YW1wbGUiLCJjbmYiOnsiandrIjp7ImNydiI6IkVkMjU1MTkiLCJrdHkiOiJPS1AiLCJ4IjoiTnlkT2JuUzIwMVNkODJhZUtJdWRYbkdNSjVCQjRUajNsbjhEVVNjM2UwVSJ9fSwiZXhwIjoxMDAzNjAwLCJpYXQiOjEwMDAwMDAsImlzcyI6Imh0dHBzOi8vaXNzdWVyLmV4YW1wbGUiLCJqdGkiOiJqMSIsInN0YXR1cyI6eyJpbmRleCI6MSwidXJsIjoiaHR0cHM6Ly9pc3N1ZXIuZXhhbXBsZS9zdGF0dXMvMSJ9LCJzdWIiOiJ1cm46aWV0ZjpwYXJhbXM6b2F1dGg6andrLXRodW1icHJpbnQ6c2hhLTI1NjpoX0lRZmxWUTJ0am1SQkNxc1AzckZ5dldvdk8xblNhU0FCYUpfV3hDSnhJIn0.GNbFxCc2MH_aVt1_bp6Jer0KXIO9C3Fepmpe3tgyuzPnfLM05CHBSli5xq9C6hzUOzrlSbdqPXVeF-8DV-qyDQ\", \"eyJhbGciOiJFZERTQSIsImtpZCI6ImsxIiwidHlwIjoiYWdlbnQtcGFzc3BvcnQrand0In0.eyJhZ2VudF9idWlsZCI6eyJjb25maWciOnsiYWxnIjoic2hhLTI1NiIsInZhbHVlIjoiYzBmZmVlIn0sIm1vZGVsIjoiYWNtZS9tMSJ9LCJhZ2VudF9jb250cm9sbGVyIjoiaHR0cHM6Ly9hY21lLmV4YW1wbGUiLCJjbmYiOnsiandrIjp7ImNydiI6IkVkMjU1MTkiLCJrdHkiOiJPS1AiLCJ4IjoiTHQ0Uk4zMzR4dDBjM2FaT0hrN0htcFdWRTI4MHlKZGI1eWpDbnRSdkg5OCJ9fSwiZXhwIjoxMDAzNjAwLCJpYXQiOjEwMDAwMDAsImlzcyI6Imh0dHBzOi8vaXNzdWVyLmV4YW1wbGUiLCJqdGkiOiJqMCIsInN0YXR1cyI6eyJpbmRleCI6MCwidXJsIjoiaHR0cHM6Ly9pc3N1ZXIuZXhhbXBsZS9zdGF0dXMvMSJ9LCJzdWIiOiJ1cm46aWV0ZjpwYXJhbXM6b2F1dGg6andrLXRodW1icHJpbnQ6c2hhLTI1NjpTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0.1lwE9GEDUyUYUK9_bomj8g4AGHidWBfGxsbbarIAxdnaKjXzd88FbQAcNPFpPFnqyPg7oXU6XSqNZXdhvxSBDg\"",
-        "signature": "sig1=:m8I4rN1wqr4T1E0hIr3p4V2vHxV-8vnhHQL1pBsj-oKEayt8CPzezOJB4YkPpmYr0mqfkNSjp0IeSjbvw1C8AQ:",
-        "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000000;expires=1000300;nonce=\"x6y1QFxuNdPpIwVkWaVdRQ\";keyid=\"h_IQflVQ2tjmRBCqsP3rFyvWovO1nSaSABaJ_WxCJxI\";tag=\"agent-passport\""
+        "signature": "sig1=:4GLZEjjrpW7PPHkFP-1fsw360i4moKC-pQs8Muggj-xsBecWH1Zp_dMiFG47L3R4b-_ycnY_1tfSpCjWVeeQAQ:",
+        "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000000;expires=1000300;nonce=\"PNOwzibmFSsrKxeD3Uhvew\";keyid=\"h_IQflVQ2tjmRBCqsP3rFyvWovO1nSaSABaJ_WxCJxI\";tag=\"agent-passport\""
        },
        "method": "GET",
        "target_uri": "https://api.b.example/orders/1"
@@ -540,8 +597,8 @@
         "agent-budget": "spend=(\"USD\" \"0\" \"7.50\")",
         "agent-delegation": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImFzMSIsInR5cCI6ImFnZW50LWRlbGVnYXRpb24rand0In0.eyJhdWQiOlsiaHR0cHM6Ly9hcGkuYi5leGFtcGxlIl0sImNuZiI6eyJqa3QiOiJTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0sImRsZ19idWRnZXQiOnsic3BlbmQiOnsiY3VycmVuY3kiOiJVU0QiLCJmcm9tIjoiMCIsInRvIjoiNTAuMDAifX0sImRsZ19ncmFudHMiOlt7Imhvc3QiOiJhcGkuYi5leGFtcGxlIiwibWF4X2JvZHlfYnl0ZXMiOjAsIm1ldGhvZHMiOlsiR0VUIl0sInBhdGhzIjpbIi9vcmRlcnMvKiJdLCJwb3J0Ijo0NDMsInRvb2xzIjpbImxpc3Rfb3JkZXJzIl19XSwiZXhwIjoxMDAwNjAwLCJpYXQiOjEwMDAwMDAsImlzcyI6Imh0dHBzOi8vYXMuZXhhbXBsZSIsImp0aSI6InIwIiwic3ViIjoidXNlcjphbGljZSJ9.Sgf1Embj7OQwUtVGxxRRswZ48q-FkyO7nDwdc_Q_CjahhFG50_iuDYORiy0ARqqAdftempfZsrt7mfHzi0JbDw\"",
         "agent-passport": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImsxIiwidHlwIjoiYWdlbnQtcGFzc3BvcnQrand0In0.eyJhZ2VudF9idWlsZCI6eyJjb25maWciOnsiYWxnIjoic2hhLTI1NiIsInZhbHVlIjoiYzBmZmVlIn0sIm1vZGVsIjoiYWNtZS9tMSJ9LCJhZ2VudF9jb250cm9sbGVyIjoiaHR0cHM6Ly9hY21lLmV4YW1wbGUiLCJjbmYiOnsiandrIjp7ImNydiI6IkVkMjU1MTkiLCJrdHkiOiJPS1AiLCJ4IjoiTHQ0Uk4zMzR4dDBjM2FaT0hrN0htcFdWRTI4MHlKZGI1eWpDbnRSdkg5OCJ9fSwiZXhwIjoxMDAzNjAwLCJpYXQiOjEwMDAwMDAsImlzcyI6Imh0dHBzOi8vaXNzdWVyLmV4YW1wbGUiLCJqdGkiOiJqMCIsInN0YXR1cyI6eyJpbmRleCI6MCwidXJsIjoiaHR0cHM6Ly9pc3N1ZXIuZXhhbXBsZS9zdGF0dXMvMSJ9LCJzdWIiOiJ1cm46aWV0ZjpwYXJhbXM6b2F1dGg6andrLXRodW1icHJpbnQ6c2hhLTI1NjpTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0.1lwE9GEDUyUYUK9_bomj8g4AGHidWBfGxsbbarIAxdnaKjXzd88FbQAcNPFpPFnqyPg7oXU6XSqNZXdhvxSBDg\"",
-        "signature": "sig1=:dPezPa2Qy2-YWimlDteewWz6T8Sq-F97erfKkgjWNX7mu026lEA3cy82ANd7mJZsCXN7GDCusrywtuzzG0KyBQ:",
-        "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000000;expires=1000300;nonce=\"zUbiSniD204m3GT1qSQEwQ\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
+        "signature": "sig1=:fGzXB9sQg4Z05U1x6hBoaGb09tJK14a0QfROzEkDYjG-L7xkFNUcH2IJzL-9-qyYyIG9mMHa1ftXdSpG-kzwDQ:",
+        "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000000;expires=1000300;nonce=\"tfTvRqWBJLybGpg8z1cyNQ\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
        },
        "method": "GET",
        "target_uri": "https://api.b.example/orders/1"
@@ -556,6 +613,19 @@
      "expect": {
       "chain": {
        "budget": "spend=(\"USD\" \"0\" \"7.50\")",
+       "evidence": {
+        "authority": "api.b.example",
+        "headers": {
+         "agent-budget": "spend=(\"USD\" \"0\" \"7.50\")",
+         "agent-delegation": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImFzMSIsInR5cCI6ImFnZW50LWRlbGVnYXRpb24rand0In0.eyJhdWQiOlsiaHR0cHM6Ly9hcGkuYi5leGFtcGxlIl0sImNuZiI6eyJqa3QiOiJTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0sImRsZ19idWRnZXQiOnsic3BlbmQiOnsiY3VycmVuY3kiOiJVU0QiLCJmcm9tIjoiMCIsInRvIjoiNTAuMDAifX0sImRsZ19ncmFudHMiOlt7Imhvc3QiOiJhcGkuYi5leGFtcGxlIiwibWF4X2JvZHlfYnl0ZXMiOjAsIm1ldGhvZHMiOlsiR0VUIl0sInBhdGhzIjpbIi9vcmRlcnMvKiJdLCJwb3J0Ijo0NDMsInRvb2xzIjpbImxpc3Rfb3JkZXJzIl19XSwiZXhwIjoxMDAwNjAwLCJpYXQiOjEwMDAwMDAsImlzcyI6Imh0dHBzOi8vYXMuZXhhbXBsZSIsImp0aSI6InIwIiwic3ViIjoidXNlcjphbGljZSJ9.Sgf1Embj7OQwUtVGxxRRswZ48q-FkyO7nDwdc_Q_CjahhFG50_iuDYORiy0ARqqAdftempfZsrt7mfHzi0JbDw\"",
+         "agent-passport": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImsxIiwidHlwIjoiYWdlbnQtcGFzc3BvcnQrand0In0.eyJhZ2VudF9idWlsZCI6eyJjb25maWciOnsiYWxnIjoic2hhLTI1NiIsInZhbHVlIjoiYzBmZmVlIn0sIm1vZGVsIjoiYWNtZS9tMSJ9LCJhZ2VudF9jb250cm9sbGVyIjoiaHR0cHM6Ly9hY21lLmV4YW1wbGUiLCJjbmYiOnsiandrIjp7ImNydiI6IkVkMjU1MTkiLCJrdHkiOiJPS1AiLCJ4IjoiTHQ0Uk4zMzR4dDBjM2FaT0hrN0htcFdWRTI4MHlKZGI1eWpDbnRSdkg5OCJ9fSwiZXhwIjoxMDAzNjAwLCJpYXQiOjEwMDAwMDAsImlzcyI6Imh0dHBzOi8vaXNzdWVyLmV4YW1wbGUiLCJqdGkiOiJqMCIsInN0YXR1cyI6eyJpbmRleCI6MCwidXJsIjoiaHR0cHM6Ly9pc3N1ZXIuZXhhbXBsZS9zdGF0dXMvMSJ9LCJzdWIiOiJ1cm46aWV0ZjpwYXJhbXM6b2F1dGg6andrLXRodW1icHJpbnQ6c2hhLTI1NjpTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0.1lwE9GEDUyUYUK9_bomj8g4AGHidWBfGxsbbarIAxdnaKjXzd88FbQAcNPFpPFnqyPg7oXU6XSqNZXdhvxSBDg\"",
+         "signature": "sig1=:fGzXB9sQg4Z05U1x6hBoaGb09tJK14a0QfROzEkDYjG-L7xkFNUcH2IJzL-9-qyYyIG9mMHa1ftXdSpG-kzwDQ:",
+         "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000000;expires=1000300;nonce=\"tfTvRqWBJLybGpg8z1cyNQ\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
+        },
+        "method": "GET",
+        "target_uri": "https://api.b.example/orders/1"
+       },
+       "evidence_digest": "sha-256:1dpUyIIgYp_spoco3MvSLN85GkebiZsbMQsgxMxgi78",
        "receipts": [
         "r0"
        ],
@@ -596,8 +666,8 @@
         "agent-budget": "spend=(\"USD\" \"7.50\" \"15\")",
         "agent-delegation": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImFzMSIsInR5cCI6ImFnZW50LWRlbGVnYXRpb24rand0In0.eyJhdWQiOlsiaHR0cHM6Ly9hcGkuYi5leGFtcGxlIl0sImNuZiI6eyJqa3QiOiJTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0sImRsZ19idWRnZXQiOnsic3BlbmQiOnsiY3VycmVuY3kiOiJVU0QiLCJmcm9tIjoiMCIsInRvIjoiNTAuMDAifX0sImRsZ19ncmFudHMiOlt7Imhvc3QiOiJhcGkuYi5leGFtcGxlIiwibWF4X2JvZHlfYnl0ZXMiOjAsIm1ldGhvZHMiOlsiR0VUIl0sInBhdGhzIjpbIi9vcmRlcnMvKiJdLCJwb3J0Ijo0NDMsInRvb2xzIjpbImxpc3Rfb3JkZXJzIl19XSwiZXhwIjoxMDAwNjAwLCJpYXQiOjEwMDAwMDAsImlzcyI6Imh0dHBzOi8vYXMuZXhhbXBsZSIsImp0aSI6InIwIiwic3ViIjoidXNlcjphbGljZSJ9.Sgf1Embj7OQwUtVGxxRRswZ48q-FkyO7nDwdc_Q_CjahhFG50_iuDYORiy0ARqqAdftempfZsrt7mfHzi0JbDw\"",
         "agent-passport": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImsxIiwidHlwIjoiYWdlbnQtcGFzc3BvcnQrand0In0.eyJhZ2VudF9idWlsZCI6eyJjb25maWciOnsiYWxnIjoic2hhLTI1NiIsInZhbHVlIjoiYzBmZmVlIn0sIm1vZGVsIjoiYWNtZS9tMSJ9LCJhZ2VudF9jb250cm9sbGVyIjoiaHR0cHM6Ly9hY21lLmV4YW1wbGUiLCJjbmYiOnsiandrIjp7ImNydiI6IkVkMjU1MTkiLCJrdHkiOiJPS1AiLCJ4IjoiTHQ0Uk4zMzR4dDBjM2FaT0hrN0htcFdWRTI4MHlKZGI1eWpDbnRSdkg5OCJ9fSwiZXhwIjoxMDAzNjAwLCJpYXQiOjEwMDAwMDAsImlzcyI6Imh0dHBzOi8vaXNzdWVyLmV4YW1wbGUiLCJqdGkiOiJqMCIsInN0YXR1cyI6eyJpbmRleCI6MCwidXJsIjoiaHR0cHM6Ly9pc3N1ZXIuZXhhbXBsZS9zdGF0dXMvMSJ9LCJzdWIiOiJ1cm46aWV0ZjpwYXJhbXM6b2F1dGg6andrLXRodW1icHJpbnQ6c2hhLTI1NjpTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0.1lwE9GEDUyUYUK9_bomj8g4AGHidWBfGxsbbarIAxdnaKjXzd88FbQAcNPFpPFnqyPg7oXU6XSqNZXdhvxSBDg\"",
-        "signature": "sig1=:aUkLb6pZkV21W_zDVTkmAvi3mAPG49IFZXQ5TcTsQQN8VXzgzD4gddUGHGruY-I-MFn2wYE3vgr1K5Ns5_MlAA:",
-        "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000001;expires=1000301;nonce=\"fiAcgw7mNXib6yd9SRdnFw\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
+        "signature": "sig1=:ZjzaKIj5_0AksRfiwHKKNHfjfid3R9FldVBUpXz5ZGKQHiyitd7D0lNYk0QQOzQYjIRHlXhQ6xuwXBQZV24HCA:",
+        "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000001;expires=1000301;nonce=\"6-IE88h6hVyVDgQWinxKRA\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
        },
        "method": "GET",
        "target_uri": "https://api.b.example/orders/1"
@@ -612,6 +682,19 @@
      "expect": {
       "chain": {
        "budget": "spend=(\"USD\" \"7.50\" \"15\")",
+       "evidence": {
+        "authority": "api.b.example",
+        "headers": {
+         "agent-budget": "spend=(\"USD\" \"7.50\" \"15\")",
+         "agent-delegation": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImFzMSIsInR5cCI6ImFnZW50LWRlbGVnYXRpb24rand0In0.eyJhdWQiOlsiaHR0cHM6Ly9hcGkuYi5leGFtcGxlIl0sImNuZiI6eyJqa3QiOiJTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0sImRsZ19idWRnZXQiOnsic3BlbmQiOnsiY3VycmVuY3kiOiJVU0QiLCJmcm9tIjoiMCIsInRvIjoiNTAuMDAifX0sImRsZ19ncmFudHMiOlt7Imhvc3QiOiJhcGkuYi5leGFtcGxlIiwibWF4X2JvZHlfYnl0ZXMiOjAsIm1ldGhvZHMiOlsiR0VUIl0sInBhdGhzIjpbIi9vcmRlcnMvKiJdLCJwb3J0Ijo0NDMsInRvb2xzIjpbImxpc3Rfb3JkZXJzIl19XSwiZXhwIjoxMDAwNjAwLCJpYXQiOjEwMDAwMDAsImlzcyI6Imh0dHBzOi8vYXMuZXhhbXBsZSIsImp0aSI6InIwIiwic3ViIjoidXNlcjphbGljZSJ9.Sgf1Embj7OQwUtVGxxRRswZ48q-FkyO7nDwdc_Q_CjahhFG50_iuDYORiy0ARqqAdftempfZsrt7mfHzi0JbDw\"",
+         "agent-passport": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImsxIiwidHlwIjoiYWdlbnQtcGFzc3BvcnQrand0In0.eyJhZ2VudF9idWlsZCI6eyJjb25maWciOnsiYWxnIjoic2hhLTI1NiIsInZhbHVlIjoiYzBmZmVlIn0sIm1vZGVsIjoiYWNtZS9tMSJ9LCJhZ2VudF9jb250cm9sbGVyIjoiaHR0cHM6Ly9hY21lLmV4YW1wbGUiLCJjbmYiOnsiandrIjp7ImNydiI6IkVkMjU1MTkiLCJrdHkiOiJPS1AiLCJ4IjoiTHQ0Uk4zMzR4dDBjM2FaT0hrN0htcFdWRTI4MHlKZGI1eWpDbnRSdkg5OCJ9fSwiZXhwIjoxMDAzNjAwLCJpYXQiOjEwMDAwMDAsImlzcyI6Imh0dHBzOi8vaXNzdWVyLmV4YW1wbGUiLCJqdGkiOiJqMCIsInN0YXR1cyI6eyJpbmRleCI6MCwidXJsIjoiaHR0cHM6Ly9pc3N1ZXIuZXhhbXBsZS9zdGF0dXMvMSJ9LCJzdWIiOiJ1cm46aWV0ZjpwYXJhbXM6b2F1dGg6andrLXRodW1icHJpbnQ6c2hhLTI1NjpTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0.1lwE9GEDUyUYUK9_bomj8g4AGHidWBfGxsbbarIAxdnaKjXzd88FbQAcNPFpPFnqyPg7oXU6XSqNZXdhvxSBDg\"",
+         "signature": "sig1=:ZjzaKIj5_0AksRfiwHKKNHfjfid3R9FldVBUpXz5ZGKQHiyitd7D0lNYk0QQOzQYjIRHlXhQ6xuwXBQZV24HCA:",
+         "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000001;expires=1000301;nonce=\"6-IE88h6hVyVDgQWinxKRA\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
+        },
+        "method": "GET",
+        "target_uri": "https://api.b.example/orders/1"
+       },
+       "evidence_digest": "sha-256:uFwTVLbqo3Ar1EbQammNxs-PWgGPw_gmx0vVBD-KTmU",
        "receipts": [
         "r0"
        ],
@@ -652,8 +735,8 @@
         "agent-budget": "spend=(\"USD\" \"10\" \"17.50\")",
         "agent-delegation": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImFzMSIsInR5cCI6ImFnZW50LWRlbGVnYXRpb24rand0In0.eyJhdWQiOlsiaHR0cHM6Ly9hcGkuYi5leGFtcGxlIl0sImNuZiI6eyJqa3QiOiJTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0sImRsZ19idWRnZXQiOnsic3BlbmQiOnsiY3VycmVuY3kiOiJVU0QiLCJmcm9tIjoiMCIsInRvIjoiNTAuMDAifX0sImRsZ19ncmFudHMiOlt7Imhvc3QiOiJhcGkuYi5leGFtcGxlIiwibWF4X2JvZHlfYnl0ZXMiOjAsIm1ldGhvZHMiOlsiR0VUIl0sInBhdGhzIjpbIi9vcmRlcnMvKiJdLCJwb3J0Ijo0NDMsInRvb2xzIjpbImxpc3Rfb3JkZXJzIl19XSwiZXhwIjoxMDAwNjAwLCJpYXQiOjEwMDAwMDAsImlzcyI6Imh0dHBzOi8vYXMuZXhhbXBsZSIsImp0aSI6InIwIiwic3ViIjoidXNlcjphbGljZSJ9.Sgf1Embj7OQwUtVGxxRRswZ48q-FkyO7nDwdc_Q_CjahhFG50_iuDYORiy0ARqqAdftempfZsrt7mfHzi0JbDw\"",
         "agent-passport": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImsxIiwidHlwIjoiYWdlbnQtcGFzc3BvcnQrand0In0.eyJhZ2VudF9idWlsZCI6eyJjb25maWciOnsiYWxnIjoic2hhLTI1NiIsInZhbHVlIjoiYzBmZmVlIn0sIm1vZGVsIjoiYWNtZS9tMSJ9LCJhZ2VudF9jb250cm9sbGVyIjoiaHR0cHM6Ly9hY21lLmV4YW1wbGUiLCJjbmYiOnsiandrIjp7ImNydiI6IkVkMjU1MTkiLCJrdHkiOiJPS1AiLCJ4IjoiTHQ0Uk4zMzR4dDBjM2FaT0hrN0htcFdWRTI4MHlKZGI1eWpDbnRSdkg5OCJ9fSwiZXhwIjoxMDAzNjAwLCJpYXQiOjEwMDAwMDAsImlzcyI6Imh0dHBzOi8vaXNzdWVyLmV4YW1wbGUiLCJqdGkiOiJqMCIsInN0YXR1cyI6eyJpbmRleCI6MCwidXJsIjoiaHR0cHM6Ly9pc3N1ZXIuZXhhbXBsZS9zdGF0dXMvMSJ9LCJzdWIiOiJ1cm46aWV0ZjpwYXJhbXM6b2F1dGg6andrLXRodW1icHJpbnQ6c2hhLTI1NjpTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0.1lwE9GEDUyUYUK9_bomj8g4AGHidWBfGxsbbarIAxdnaKjXzd88FbQAcNPFpPFnqyPg7oXU6XSqNZXdhvxSBDg\"",
-        "signature": "sig1=:CCBbzsQShHQ6PN58wZPVt-GNPR1ywGEpIo9ZLGoiq5o7HDSKrk072fcZlHK9h0lR9kzJgljpkOEVv7KnXTeTAg:",
-        "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000002;expires=1000302;nonce=\"79WCXkpKkMv54VKzcuClBA\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
+        "signature": "sig1=:zTKbsHOc0hhrwfqaadNRK4rkuvvXpLkWbpT65rYiTsAEQTRKO00PIyJlFDw8z7xDeIR3_w8Z6U0yJqlNxXppCg:",
+        "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000002;expires=1000302;nonce=\"Ww4JtaFd3VPoLM-r7iUWlg\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
        },
        "method": "GET",
        "target_uri": "https://api.b.example/orders/1"
@@ -666,6 +749,24 @@
       "value": "high"
      },
      "expect": {
+      "budget_conflict": {
+       "digest": "sha-256:5yCnBPiQQ2FrGN0ps3Q-bSC2yOk8ks5SZgO5y_iO_QM",
+       "evidence": {
+        "authority": "api.b.example",
+        "headers": {
+         "agent-budget": "spend=(\"USD\" \"10\" \"17.50\")",
+         "agent-delegation": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImFzMSIsInR5cCI6ImFnZW50LWRlbGVnYXRpb24rand0In0.eyJhdWQiOlsiaHR0cHM6Ly9hcGkuYi5leGFtcGxlIl0sImNuZiI6eyJqa3QiOiJTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0sImRsZ19idWRnZXQiOnsic3BlbmQiOnsiY3VycmVuY3kiOiJVU0QiLCJmcm9tIjoiMCIsInRvIjoiNTAuMDAifX0sImRsZ19ncmFudHMiOlt7Imhvc3QiOiJhcGkuYi5leGFtcGxlIiwibWF4X2JvZHlfYnl0ZXMiOjAsIm1ldGhvZHMiOlsiR0VUIl0sInBhdGhzIjpbIi9vcmRlcnMvKiJdLCJwb3J0Ijo0NDMsInRvb2xzIjpbImxpc3Rfb3JkZXJzIl19XSwiZXhwIjoxMDAwNjAwLCJpYXQiOjEwMDAwMDAsImlzcyI6Imh0dHBzOi8vYXMuZXhhbXBsZSIsImp0aSI6InIwIiwic3ViIjoidXNlcjphbGljZSJ9.Sgf1Embj7OQwUtVGxxRRswZ48q-FkyO7nDwdc_Q_CjahhFG50_iuDYORiy0ARqqAdftempfZsrt7mfHzi0JbDw\"",
+         "agent-passport": "\"eyJhbGciOiJFZERTQSIsImtpZCI6ImsxIiwidHlwIjoiYWdlbnQtcGFzc3BvcnQrand0In0.eyJhZ2VudF9idWlsZCI6eyJjb25maWciOnsiYWxnIjoic2hhLTI1NiIsInZhbHVlIjoiYzBmZmVlIn0sIm1vZGVsIjoiYWNtZS9tMSJ9LCJhZ2VudF9jb250cm9sbGVyIjoiaHR0cHM6Ly9hY21lLmV4YW1wbGUiLCJjbmYiOnsiandrIjp7ImNydiI6IkVkMjU1MTkiLCJrdHkiOiJPS1AiLCJ4IjoiTHQ0Uk4zMzR4dDBjM2FaT0hrN0htcFdWRTI4MHlKZGI1eWpDbnRSdkg5OCJ9fSwiZXhwIjoxMDAzNjAwLCJpYXQiOjEwMDAwMDAsImlzcyI6Imh0dHBzOi8vaXNzdWVyLmV4YW1wbGUiLCJqdGkiOiJqMCIsInN0YXR1cyI6eyJpbmRleCI6MCwidXJsIjoiaHR0cHM6Ly9pc3N1ZXIuZXhhbXBsZS9zdGF0dXMvMSJ9LCJzdWIiOiJ1cm46aWV0ZjpwYXJhbXM6b2F1dGg6andrLXRodW1icHJpbnQ6c2hhLTI1NjpTTTZZRjV3bGtIaDNtZGdOQ1F4MldqTWJRcHpYSFZGN0hoeWhyOFBUQUdnIn0.1lwE9GEDUyUYUK9_bomj8g4AGHidWBfGxsbbarIAxdnaKjXzd88FbQAcNPFpPFnqyPg7oXU6XSqNZXdhvxSBDg\"",
+         "signature": "sig1=:zTKbsHOc0hhrwfqaadNRK4rkuvvXpLkWbpT65rYiTsAEQTRKO00PIyJlFDw8z7xDeIR3_w8Z6U0yJqlNxXppCg:",
+         "signature-input": "sig1=(\"@method\" \"@authority\" \"@target-uri\" \"agent-passport\" \"agent-delegation\" \"agent-budget\");created=1000002;expires=1000302;nonce=\"Ww4JtaFd3VPoLM-r7iUWlg\";keyid=\"SM6YF5wlkHh3mdgNCQx2WjMbQpzXHVF7Hhyhr8PTAGg\";tag=\"agent-passport\""
+        },
+        "method": "GET",
+        "target_uri": "https://api.b.example/orders/1"
+       },
+       "prior": [
+        "sha-256:uFwTVLbqo3Ar1EbQammNxs-PWgGPw_gmx0vVBD-KTmU"
+       ]
+      },
       "chain": null,
       "decision": "deny",
       "exposure": null,

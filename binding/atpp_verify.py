@@ -180,7 +180,8 @@ class Verifier:
     def _verify(self, req, value, transport, tool=None, spend=None, revalidate=False, tool_digest=None):
         why, record, now, pol = [], [], self.now(), self.policy
 
-        card = chain = pieces = None
+        card = chain = pieces = conflict = None
+        ev = dg = None
         note = {}                             # what the chain's root says beyond its grants: approval, principal
 
         def out(passport=None, exposure=None, events=None):
@@ -188,12 +189,16 @@ class Verifier:
             if chain and not why:
                 ch = {"sub": chain[0]["sub"], "receipts": [r["jti"] for r in chain]}
                 ch.update((k, note[k]) for k in ("approval", "principal") if note.get(k))
-                if pieces:                    # the signed piece, kept with the decision: the RP's evidence of use
+                if pieces:                    # the signed piece and the request that carried it: the RP's evidence of use
                     ch["budget"] = req["headers"]["agent-budget"].strip()
-            return {"decision": "deny" if why else "allow", "reasons": why, "record": record,
-                    "exposure": None if why else exposure, "exposure_by_event": None if why else events,
-                    "passport": None if why else passport,
-                    "card": None if why else card, "chain": ch}
+                    ch["evidence"], ch["evidence_digest"] = ev, dg
+            r = {"decision": "deny" if why else "allow", "reasons": why, "record": record,
+                 "exposure": None if why else exposure, "exposure_by_event": None if why else events,
+                 "passport": None if why else passport,
+                 "card": None if why else card, "chain": ch}
+            if conflict:                      # a refused repeat of a piece: what it names, and the evidence it repeats
+                r["budget_conflict"] = conflict
+            return r
 
         try:
             h, c, si, sig = _parse(_first(req["headers"].get("agent-passport")))
@@ -245,6 +250,9 @@ class Verifier:
             if "agent-delegation" not in covered:
                 why.append("covered-components-missing:agent-delegation")
             else:
+                if pieces:
+                    ev = _evidence(req, covered)
+                    dg = dlg.evidence_digest(ev)
                 cw, chain = self._chain(req, c, value, record, tool, spend, note, pieces)
                 why += cw
         key = (params["keyid"], params["nonce"])
@@ -263,7 +271,9 @@ class Verifier:
                     self.nonces[key] = params["expires"] + SKEW
                     if chain:
                         dlg.limit_commit(chain, self.limit_counts, spend)
-                        dlg.budget_commit(chain, pieces, self.budget_spent)
+                        dlg.budget_commit(chain, pieces, self.budget_spent, dg)
+        if chain and pieces and "budget-spent" in why:
+            conflict = {"prior": dlg.budget_prior(chain, pieces, self.budget_spent), "digest": dg, "evidence": ev}
         return out(c, self._exposure(exp, now, ref, value),
                    self._exposure_events(exp, now, ref, value, note.get("principal_bound_args")))
 
@@ -552,6 +562,54 @@ def _parse(token):
             or not isinstance(c["agent_build"], dict) or not _int(c["iat"]) or not _int(c["exp"])):
         raise ValueError("claims")
     return h, c, si, sig
+
+
+def _evidence(req, covered):
+    """The request as the agent signed it, as far as a third party needs to check the signature: method, authority and
+    target URI, the Signature-Input and Signature fields, and every covered header. Kept with the decision."""
+    h = req["headers"]
+    names = ("signature-input", "signature") + tuple(c for c in covered if not c.startswith("@"))
+    return {"method": req["method"], "authority": req["authority"], "target_uri": req["target_uri"],
+            "headers": {k: h[k] for k in names if k in h}}
+
+
+def double_spend_proof(a, b):
+    """[] when evidence `a` and `b` (a decision's chain["evidence"], or budget_conflict["evidence"]) show one holder key
+    signing two different requests that spend overlapping pieces of one budget line; else the reasons they do not.
+    A third party needs nothing else. It checks the two signatures against the key in the passport each request carries
+    and the line from each request's root receipt. It does not decide whether that passport is trustworthy: the RP that
+    accepted the request did. Two delegates given overlapping stretches are not covered: their receipts, not their
+    requests, carry the conflict."""
+    seen = []
+    for ev in (a, b):
+        try:
+            req = {"method": ev["method"], "authority": ev["authority"], "target_uri": ev["target_uri"],
+                   "headers": dict(ev["headers"])}
+            _, c, _, _ = _parse(_first(req["headers"]["agent-passport"]))
+            holder = pp.key_of(c["cnf"]["jwk"])
+            covered, params, _, _ = httpsig.parse(req["headers"])
+            why, covered, params = httpsig.verify(req, holder, params["created"], SKEW)      # at the time it was signed
+            if why or params["keyid"] != pp.thumbprint(c["cnf"]["jwk"]) or not {"agent-budget", "agent-delegation"} <= set(covered):
+                return ["signature-invalid"]
+            _, root, _, _ = _parse_receipt(_members(req["headers"]["agent-delegation"])[0])
+            seen.append((params["keyid"], (root["iss"], root["jti"]), dlg.parse_budget(req["headers"]["agent-budget"]),
+                         dlg.evidence_digest(ev)))
+        except (ValueError, KeyError, TypeError):
+            return ["evidence-malformed"]
+    (ka, la, pa, da), (kb, lb, pb, db) = seen
+    why = []
+    if ka != kb:
+        why.append("holder-differs")
+    if la != lb:
+        why.append("line-differs")
+    if da == db:
+        why.append("same-request")
+    over = ("calls" in pa and "calls" in pb and pa["calls"] == pb["calls"]) or \
+           ("spend" in pa and "spend" in pb and pa["spend"][0] == pb["spend"][0]
+            and pa["spend"][1] < pb["spend"][2] and pb["spend"][1] < pa["spend"][2])
+    if not over:
+        why.append("pieces-disjoint")
+    return sorted(why)
 
 
 def _parse_receipt(token):

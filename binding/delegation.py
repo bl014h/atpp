@@ -531,56 +531,83 @@ def budget_check(receipts, pieces, spent, spend=None):
                 why.append("budget-outside")
         if k == "calls" and span[0] in held.get("calls", ()):
             why.append("budget-spent")
-        if k == "spend" and any(lo < span[1] and span[0] < hi for lo, hi in held.get("spend", ())):
+        if k == "spend" and any(lo < span[1] and span[0] < hi for lo, hi, _ in held.get("spend", ())):
             why.append("budget-spent")
     return sorted(set(why))
 
 
 class CallCursor:
-    """Holder side of a `calls` budget: hands out the next call of the leaf receipt's stretch. The position is
-    written to `path` before the call is handed out, so a crash or restart never hands out a call twice; it is kept
-    per leaf `jti`, so a new receipt starts at its own stretch. take() returns None when the stretch is used up."""
+    """Holder side of a `calls` budget: hands out the next call of the leaf receipt's stretch. The position lives in
+    `path`, is read and written under a lock on `path + ".lock"` (so several processes can share one holder file and
+    never get the same call) and is written before the call is handed out (so a crash or restart never repeats one). It
+    is kept per leaf `jti`, so a new receipt starts at its own stretch. take() returns None when the stretch is used up
+    or the position cannot be recorded."""
 
     def __init__(self, path, leaf):
-        import json
         import threading
         self.path, self.lock, self.jti = path, threading.Lock(), leaf.get("jti")
         self.span = stretch("calls", (leaf.get("dlg_budget") or {}).get("calls") or {})
-        try:
-            with open(path) as f:
-                saved = json.load(f)
-        except (OSError, ValueError):
-            saved = {}
-        self.next = self.span and max(self.span[0], saved.get("next", 0) if saved.get("jti") == self.jti else 0)
 
     def take(self):
         import json
         import os
         if not self.span:
             return None
+        try:
+            import fcntl
+        except ImportError:                  # ponytail: no flock (Windows): one process per holder file there
+            fcntl = None
         with self.lock:
-            if self.next >= self.span[1]:
-                return None
-            n, tmp = self.next, self.path + ".tmp"
-            with open(tmp, "w") as f:
-                json.dump({"jti": self.jti, "next": n + 1}, f)
-                f.flush()
-                os.fsync(f.fileno())
-            os.replace(tmp, self.path)
-            self.next = n + 1
-            return n
+            with open(self.path + ".lock", "a") as lk:
+                if fcntl:
+                    fcntl.flock(lk, fcntl.LOCK_EX)
+                try:
+                    with open(self.path) as f:
+                        saved = json.load(f)
+                except (OSError, ValueError):
+                    saved = {}
+                n = max(self.span[0], saved.get("next", 0) if saved.get("jti") == self.jti else 0)
+                if n >= self.span[1]:
+                    return None
+                tmp = self.path + ".tmp"
+                try:
+                    with open(tmp, "w") as f:
+                        json.dump({"jti": self.jti, "next": n + 1}, f)
+                        f.flush()
+                        os.fsync(f.fileno())
+                    os.replace(tmp, self.path)
+                except OSError:
+                    return None               # cannot record the position: hand out nothing rather than risk a repeat
+                return n
 
 
-def budget_commit(receipts, pieces, spent):
+def budget_commit(receipts, pieces, spent, digest=None):
     """Record an accepted request's pieces on the chain's line; kept until the root receipt expires."""
     kinds = {k for r in receipts for k in (r.get("dlg_budget") or {})}
     if not kinds or not pieces:
         return
-    held = spent.setdefault(_line(receipts), {"calls": set(), "spend": [], "exp": receipts[0]["exp"]})
+    held = spent.setdefault(_line(receipts), {"calls": {}, "spend": [], "exp": receipts[0]["exp"]})
     if "calls" in kinds and "calls" in pieces:
-        held["calls"].add(pieces["calls"][0])
+        held["calls"][pieces["calls"][0]] = digest
     if "spend" in kinds and "spend" in pieces:
-        held["spend"].append(pieces["spend"][1:])     # ponytail: linear overlap scan; an interval tree if lines get long
+        held["spend"].append(pieces["spend"][1:] + (digest,))   # ponytail: linear overlap scan; an interval tree if lines get long
+
+
+def budget_prior(receipts, pieces, spent):
+    """Digests of the evidence of accepted pieces that overlap the request's pieces (see evidence_digest)."""
+    held, p, out = spent.get(_line(receipts), {}), pieces or {}, []
+    if "calls" in p and p["calls"][0] in held.get("calls", {}):
+        out.append(held["calls"][p["calls"][0]])
+    if "spend" in p:
+        lo, hi = p["spend"][1:]
+        out += [d for a, b, d in held.get("spend", []) if a < hi and lo < b]
+    return sorted({d for d in out if d})
+
+
+def evidence_digest(ev):
+    """Digest Object text of a piece of evidence: sha-256 over its canonical JSON."""
+    import json
+    return "sha-256:" + pp.b64u(hashlib.sha256(json.dumps(ev, sort_keys=True, separators=(",", ":")).encode()).digest())
 
 
 # --- issuance -----------------------------------------------------------------------------------------------

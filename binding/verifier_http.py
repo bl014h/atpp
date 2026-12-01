@@ -92,7 +92,10 @@ def _value(body):
 
 
 def _public(r):
-    return {k: r.get(k) for k in ("decision", "reasons", "record", "exposure", "exposure_by_event", "chain")}
+    out = {k: r.get(k) for k in ("decision", "reasons", "record", "exposure", "exposure_by_event", "chain")}
+    if r.get("budget_conflict"):
+        out["budget_conflict"] = r["budget_conflict"]
+    return out
 
 
 def verify(body):
