@@ -1,21 +1,21 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "keyid": "atpp-scan-2026-10",
- "count": 109692,
- "manifest_sha256": "349c0ea2add4f9d97a7e2565ddcc58d2d11642fda5d55731d545f4ab82a19e25",
+ "count": 111129,
+ "manifest_sha256": "6f69eef35f0b0b656c27c0163dd74552d374f7df97114f019dfaf90dfe26027a",
  "anchor": {
   "payloadType": "application/vnd.millenniums.atpp-anchor+json",
-  "payload": "eyJfdHlwZSI6Imh0dHBzOi8vbWlsbGVubml1bXMuYWkvYXRwcC9hbmNob3IvdjEiLCJjb3VudCI6MTA5NjkyLCJkYXRlIjoiMjAyNi0xMi0yOCIsImtleWlkIjoiYXRwcC1zY2FuLTIwMjYtMTAiLCJtYW5pZmVzdF9zaGEyNTYiOiIzNDljMGVhMmFkZDRmOWQ5N2E3ZTI1NjVkZGNjNThkMmQxMTY0MmZkYTVkNTU3MzFkNTQ1ZjRhYjgyYTE5ZTI1In0=",
+  "payload": "eyJfdHlwZSI6Imh0dHBzOi8vbWlsbGVubml1bXMuYWkvYXRwcC9hbmNob3IvdjEiLCJjb3VudCI6MTExMTI5LCJkYXRlIjoiMjAyNi0xMi0yOSIsImtleWlkIjoiYXRwcC1zY2FuLTIwMjYtMTAiLCJtYW5pZmVzdF9zaGEyNTYiOiI2ZjY5ZWVmMzVmMGIwYjY1NmMyN2MwMTYzZGQ3NDU1MmQzNzRmN2RmOTcxMTRmMDE5ZGZhZjkwZGZlMjYwMjdhIn0=",
   "signatures": [
    {
     "keyid": "atpp-scan-2026-10",
-    "sig": "Var5uZKHvBhwwjUmIT4Rw1H8/fCyYPpun44VCCvUhxH33IRpujQJ++5Rl22ctvMWzWVFPcLOHWsgWVjYIyAxBA=="
+    "sig": "l6oNn2xpucbb1RCtPSCcJBvsa31QAazsQUoBbHsl+1KgEqOYeJKTjkoPfogD1jYVKmo87+TbQms0MsTjrfi2Bw=="
    }
   ]
  },
  "rekor": {
-  "uuid": "3f28651b144fe93c4cbdd53c7316497cbd66ddd9df35958c783640f71445fca17102c6f4f2be37b6",
-  "logIndex": 4616353125,
-  "integratedTime": 1798495146
+  "uuid": "3f28651b144fe93ccddada31c7958a544a34dbccf0fe386b3eb1e868faba8aef85198f2fc1a92856",
+  "logIndex": 4636621902,
+  "integratedTime": 1798581512
  }
 }
